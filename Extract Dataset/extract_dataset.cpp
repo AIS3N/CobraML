@@ -86,7 +86,16 @@ std::vector<playerData> extractData(std::vector<std::vector<std::string> > vecto
 				player.fgp = (double)(stod(vectorData[i][33]));
 			else
 				player.fgp = 0;
-			player.player_value = PG(player);
+			if (player.pos == "PG")
+				player.player_value = PG(player);
+			else if (player.pos == "SG")
+				player.player_value = SG(player);
+			else if (player.pos == "SF")
+				player.player_value = SF(player);
+			else if (player.pos == "PF")
+				player.player_value = C(player);
+			else if (player.pos == "C")
+				player.player_value = C(player);
 			vectorPlayer.push_back(player);
 		}
 	}
