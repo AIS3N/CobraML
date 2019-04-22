@@ -2,28 +2,8 @@
 // 3IBD
 // Extraction du dataset
 
-#include "pch.h"
-#include <iostream>
-#include <fstream>
-#include <sstream>
-#include <vector>
-#include <filesystem>
-
-struct playerData
-{
-	int ID;
-	std::string name;
-	std::string	pos;
-	int			g;
-	double		pts;
-	double		ast;
-	double		reb;
-	double		stl;
-	double		blk;
-	double		tov;
-	double		fgp;
-	double		player_value;
-};
+#include "perceptron.h"
+#include "dataset.h"
 
 double PG(playerData player) {
 	double value;
@@ -120,13 +100,4 @@ std::vector<std::vector<std::string> > readCSV(std::string file) {
 		}
 	}
 	return vectorData;
-}
-
-int main()
-{
-	std::vector<playerData> vectorPlayer;
-	std::vector<std::vector<std::string> > vectorData;
-	vectorData = readCSV("players_data2017.csv");
-	vectorPlayer = extractData(vectorData);
-	return 0;
 }
