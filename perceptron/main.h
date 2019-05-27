@@ -3,6 +3,8 @@
 
 #include <iostream>
 #include <vector>
+#include <math.h>
+#include <SFML/Graphics.hpp>
 #include "MultiNeuron.h"
 
 #endif

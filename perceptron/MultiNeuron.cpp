@@ -376,7 +376,7 @@ extern "C" {
             errorRate = 0;
             std::random_device rd;
             std::mt19937 g(rd());
-            std::shuffle(indexArray.begin(), indexArray.end(), g);
+            std::shuffle(indexArray.begin(), indexArray.end(), g); //Melange de l'ordre des inputs pour
             for (int k = 0; k < dataArr[0] / dataS[0]; k++) {
                 auto inputsTest = new double[(int)dataS[0]];
                 //std::cout << "Exemple : ";

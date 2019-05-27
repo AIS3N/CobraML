@@ -3,6 +3,15 @@ from ctypes import *
 import numpy as np
 import sys
 
+
+X = np.random.random((500, 2)) * 2.0 - 1.0
+Y = np.array([1 if abs(p[0]) <= 0.3 or abs(p[1]) <= 0.3 else -1 for p in X])
+
+print (len(X)),
+print ("<<<<<<<<")
+print(X[499]),
+print("<>>>><>>>>>>>><><")
+print (len(Y))
 if __name__ == "__main__":
     myDll = CDLL("/home/yassine/pmc_project/perceptron/MultiNeuron.dll")
 
