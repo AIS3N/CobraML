@@ -1,5 +1,4 @@
-#include <random>
-#include <iostream>
+#include "../Header/Common.h"
 
 double RandomFloat(double a, double b) {
 	std::random_device rd;

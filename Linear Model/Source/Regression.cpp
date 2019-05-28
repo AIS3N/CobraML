@@ -1,4 +1,4 @@
-#include "Common.cpp"
+#include "../Header/Regression.h"
 
 double predict_regression(
 	double* W,

@@ -1,8 +1,4 @@
-#include <random>
-#include <iostream>
-
-#include "Regression.cpp"
-#include "Classification.cpp"
+#include "../Header/main.h"
 
 int main()
 {

@@ -1,4 +1,4 @@
-#include "Common.cpp"
+#include "../Header/Classification.h"
 
 int predict_classification(
 	double* W,
