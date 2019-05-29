@@ -20,9 +20,12 @@ double* create_linear_model(int inputCountPerSample)
 double* add_bias(double* X, int cnt)
 {
 	double* XTrain = new double[cnt + 1];
-	XTrain[0] = 1.0;
-	for (int i = 0; i <= cnt; i++)
+
+	XTrain[0] = 1;
+
+	for (int i = 0; i < cnt; i++)
 		XTrain[i + 1] = X[i];
+
 	return XTrain;
 }
 

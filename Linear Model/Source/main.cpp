@@ -19,7 +19,7 @@ int main()
 
 	double Y[3] = { 1.0, -1.0, -1.0 };
 
-	fit_classification_rosenblatt_rule(W, X, nb_x, 2, Y, 0.01, 10000);
+	fit_classification_rosenblatt_rule(W, X, nb_x, 2, Y, 0.01, 1000);
 
 	for (double i = 3; i >= 1; i -= 0.25) {
 		for (double j = 1; j <= 3; j += 0.25) {
@@ -31,5 +31,10 @@ int main()
 		}
 		std::cout << "\n";
 	}
+	for (int i = 0; i < nb_x; i++)
+		delete[] X[i];
+	delete[] X;
+	delete[] W;
+
 	return 0;
 }
