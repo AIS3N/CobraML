@@ -30,8 +30,8 @@ void regressionTd()
     double hiddensLayers = 1;
     double outputs = 1;
     double *weights;
-    auto data = new double[(int)(examples * inputs)] {-1, 0, 1};
-    auto dataResp = new double[(int)(examples * outputs)] {1, -1, 0};
+    auto data = new double[(int)(examples * inputs)] {-0.9, 0, 0.9};
+    auto dataResp = new double[(int)(examples * outputs)] {0.9, -0.9, 0};
 
     auto totalWeightUnit = (int)((inputs + 1) * ((hiddensNeuron + 1) - 1) + ((hiddensNeuron + 1) * ((hiddensNeuron + 1) - 1) * (hiddensLayers - 1)) + (hiddensNeuron + 1) * outputs) + 1;
     weights = new double[totalWeightUnit];
@@ -43,10 +43,11 @@ void regressionTd()
     auto dataS = new double[5] {inputs, hiddensNeuron, hiddensLayers, outputs, 0};
     weights = ClassificationMC(data, dataResp, dataArr, dataS, 1000, 0.01, weights);
 
-    sf::RenderWindow window(sf::VideoMode(500, 500), "XoR");
+    sf::RenderWindow window(sf::VideoMode(500, 500), "Regression 3 pts");
     sf::CircleShape shape(1.f);
-    shape.setFillColor(sf::Color::Blue);
 
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "Regression 3 pts");
+    sf::CircleShape shape2(5.f);
 
     while (window.isOpen())
     {
@@ -58,10 +59,18 @@ void regressionTd()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+
+        for (int z = 0; z < examples * outputs; z += outputs) {
+            shape2.setFillColor(sf::Color::White);
+            shape2.setPosition((int)((data[z] + 1) * 250), (int)((dataResp[z] + 1) * 250));
+            std::cout << "(int)((data[" << z << "] + 1) * 250) => " << (int)((data[z] + 1) * 250) << "\n";
+            window2.draw(shape2);
+        }
+
         for (double i = -1; i < 1; i += 0.004){
             double *nInputs = new double[1]{i};
             double *resp = runExempleMC(weights, nInputs, dataS);
-            std::cout << "Y : " << resp[0] << "\n";
+            //std::cout << "Y : " << resp[0] << "\n";
             shape.setPosition(((i + 1) * 250), ((resp[0] + 1) * 250));
             window.draw(shape);
 
@@ -69,6 +78,20 @@ void regressionTd()
             //std::cout << "\n";
         }
         window.display();
+        window2.display();
+        while (window.isOpen() && window2.isOpen()) {
+            sf::Event event;
+            window.clear();
+            window2.clear();
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window.close();
+            }
+            while (window2.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window2.close();
+            }
+        }
     }
 }
 
@@ -80,8 +103,8 @@ void regressionLinear()
     double hiddensLayers = 1;
     double outputs = 1;
     double *weights;
-    auto data = new double[(int)(examples * inputs)] {-1, 1};
-    auto dataResp = new double[(int)(examples * outputs)] {1, -1};
+    auto data = new double[(int)(examples * inputs)] {-0.9, 0.9};
+    auto dataResp = new double[(int)(examples * outputs)] {0.9, -0.9};
 
     auto totalWeightUnit = (int)((inputs + 1) * ((hiddensNeuron + 1) - 1) + ((hiddensNeuron + 1) * ((hiddensNeuron + 1) - 1) * (hiddensLayers - 1)) + (hiddensNeuron + 1) * outputs) + 1;
     weights = new double[totalWeightUnit];
@@ -91,11 +114,12 @@ void regressionLinear()
 
     auto dataArr = new double[2] {examples * inputs, examples * outputs};
     auto dataS = new double[5] {inputs, hiddensNeuron, hiddensLayers, outputs, 0};
-    weights = ClassificationMC(data, dataResp, dataArr, dataS, 1000, 0.01, weights);
+    weights = ClassificationMC(data, dataResp, dataArr, dataS, 1000, 0.1, weights);
 
-    sf::RenderWindow window(sf::VideoMode(500, 500), "XoR");
+    sf::RenderWindow window(sf::VideoMode(500, 500), "Regression lineaire");
     sf::CircleShape shape(1.f);
-    shape.setFillColor(sf::Color::Blue);
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "Regression lineaire");
+    sf::CircleShape shape2(5.f);
 
 
     while (window.isOpen())
@@ -108,10 +132,18 @@ void regressionLinear()
             if (event.type == sf::Event::Closed)
                 window.close();
         }
+
+        for (int z = 0; z < examples * outputs; z += outputs) {
+            shape2.setFillColor(sf::Color::White);
+            shape2.setPosition((int)((data[z] + 1) * 250), (int)((dataResp[z] + 1) * 250));
+            std::cout << "(int)((data[" << z << "] + 1) * 250) => " << (int)((data[z] + 1) * 250) << "\n";
+            window2.draw(shape2);
+        }
+
         for (double i = -1; i < 1; i += 0.004){
             double *nInputs = new double[1]{i};
             double *resp = runExempleMC(weights, nInputs, dataS);
-            std::cout << "Y : " << resp[0] << "\n";
+            //std::cout << "Y : " << resp[0] << "\n";
             shape.setPosition(((i + 1) * 250), ((resp[0] + 1) * 250));
             window.draw(shape);
 
@@ -119,6 +151,20 @@ void regressionLinear()
             //std::cout << "\n";
         }
         window.display();
+        window2.display();
+        while (window.isOpen() && window2.isOpen()) {
+            sf::Event event;
+            window.clear();
+            window2.clear();
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window.close();
+            }
+            while (window2.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window2.close();
+            }
+        }
     }
 }
 
@@ -147,21 +193,29 @@ void tryXor()
 
     sf::RenderWindow window(sf::VideoMode(500, 500), "XoR");
     sf::CircleShape shape(1.f);
-    shape.setFillColor(sf::Color::Green);
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "XoR");
+    sf::CircleShape shape2(2.f);
 
-    while (window.isOpen())
-    {
+    while (window.isOpen()) {
         sf::Event event;
         window.clear();
 
-        while (window.pollEvent(event))
-        {
+        while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
                 window.close();
         }
 
-        for (double i = -1; i < 1; i += 0.004){
-            for (double j = 1; j > -1; j += -0.004){
+        for (int z = 0; z < examples * outputs; z += outputs) {
+            shape2.setFillColor(sf::Color::Green);
+            shape2.setPosition((int) ((data[z] + 1) * 250), (int) ((data[z + 1] + 1) * 250));
+            if (dataResp[z] == 1) {
+                shape2.setFillColor(sf::Color::Blue);
+            }
+            window2.draw(shape2);
+        }
+
+        for (double i = -1; i < 1; i += 0.004) {
+            for (double j = 1; j > -1; j += -0.004) {
                 shape.setFillColor(sf::Color::Green);
                 double *nInputs = new double[2]{i, j};
                 double *resp = runExempleMC(weights, nInputs, dataS);
@@ -169,8 +223,7 @@ void tryXor()
                 double ind = getClass(resp, outputs);
                 //std::cout << "i >> " << (i + 1) * 250 << "  j >> " << (j + 1) * 250 << "\n";
                 shape.setPosition(((i + 1) * 250), ((j + 1) * 250));
-                if (ind == 0)
-                {
+                if (ind == 0) {
                     shape.setFillColor(sf::Color::Blue);
                 }
                 window.draw(shape);
@@ -178,6 +231,20 @@ void tryXor()
             //std::cout << "\n";
         }
         window.display();
+        window2.display();
+        while (window.isOpen() && window2.isOpen()) {
+            sf::Event event;
+            window.clear();
+            window2.clear();
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window.close();
+            }
+            while (window2.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window2.close();
+            }
+        }
     }
 }
 
@@ -185,8 +252,8 @@ void tryCross()
 {
     double examples = 500;
     double inputs = 2;
-    double hiddensNeuron = 5;
-    double hiddensLayers = 2;
+    double hiddensNeuron = 4;
+    double hiddensLayers = 1;
     double outputs = 2;
     double *weights;
 
@@ -304,12 +371,154 @@ double findMod(double a, double b)
     return mod;
 }
 
+void multiClassLinear()
+{
+    double examples = 1000;
+    double inputs = 2;
+    double hiddensNeuron = 4;
+    double hiddensLayers = 2;
+    double outputs = 4;
+    double *weights;
+    double *dataLinear;
+
+    dataLinear = new double[(int)(examples * inputs)];
+    for (int i = 0; i < examples * inputs; i++)
+        dataLinear[i] = RandomFloat(-1, 1);
+
+    double *dataLinearRes;
+    dataLinearRes = new double[(int)(examples * outputs)];
+    int tmpVal = 0;
+    for (int i = 0; i < examples * outputs; i += outputs) {
+        if (-dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 > 0 && dataLinear[tmpVal + 1] < 0 && dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 < 0) {
+            dataLinearRes[i] = 1;
+            dataLinearRes[i + 1] = -1;
+            dataLinearRes[i + 2] = -1;
+            dataLinearRes[i + 3] = -1;
+        }
+        else if (-dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 < 0 && dataLinear[tmpVal + 1] > 0 && dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 < 0)
+        {
+            dataLinearRes[i] = -1;
+            dataLinearRes[i + 1] = 1;
+            dataLinearRes[i + 2] = -1;
+            dataLinearRes[i + 3] = -1;
+        }
+        else if (-dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 < 0 && dataLinear[tmpVal + 1] < 0 && dataLinear[tmpVal] - dataLinear[tmpVal + 1] - 0.5 > 0){
+            dataLinearRes[i] = -1;
+            dataLinearRes[i + 1] = -1;
+            dataLinearRes[i + 2] = 1;
+            dataLinearRes[i + 3] = -1;
+        }
+        else {
+            dataLinearRes[i] = -1;
+            dataLinearRes[i + 1] = -1;
+            dataLinearRes[i + 2] = -1;
+            dataLinearRes[i + 3] = 1;
+        }
+        tmpVal += inputs;
+        std::cout << "dataLinearRes[" << i << "] >> " << dataLinearRes[i] << " Val >>>> " << fabs(fmod(dataLinear[tmpVal], 0.5)) << "\n";
+    }
+
+    auto totalWeightUnit = (int)((inputs + 1) * ((hiddensNeuron + 1) - 1) + ((hiddensNeuron + 1) * ((hiddensNeuron + 1) - 1) * (hiddensLayers - 1)) + (hiddensNeuron + 1) * outputs) + 1;
+    weights = new double[totalWeightUnit];
+
+    for (int i = 0; i < totalWeightUnit; i++)
+        weights[i] = RandomFloat(-1, 1);
+
+    int i = 0;
+    auto dataArr = new double[2] {examples * inputs, examples * outputs};
+    auto dataS = new double[4] {inputs, hiddensNeuron, hiddensLayers, outputs};
+
+
+    weights = ClassificationMC(dataLinear, dataLinearRes, dataArr, dataS, 10000, 0.0005, weights);
+    sf::RenderWindow window(sf::VideoMode(500, 500), "3 Classes linear");
+    sf::CircleShape shape(1.f);
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "3 Classes linear");
+    sf::CircleShape shape2(1.f);
+
+    while (window.isOpen() && window2.isOpen())
+    {
+        sf::Event event;
+        window.clear();
+
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed)
+                window.close();
+        }
+        int valTmp = 0;
+        for (int z = 0; z < examples * outputs; z += outputs)
+        {
+            shape2.setFillColor(sf::Color::Yellow);
+            shape2.setPosition((int)((dataLinear[valTmp] + 1) * 250), (int)((dataLinear[valTmp + 1] + 1) * 250));
+            valTmp += inputs;
+            //std::cout << "dataLinearRes[z] >> " << dataLinearRes[z] << "\n";
+            if (dataLinearRes[z] == 1)
+            {
+                shape2.setFillColor(sf::Color::Blue);
+            }
+            else if (dataLinearRes[z + 1] == 1)
+            {
+                shape2.setFillColor(sf::Color::Red);
+            }
+            else if (dataLinearRes[z + 3] == 1)
+            {
+                shape2.setFillColor(sf::Color::Black);
+            }
+            window2.draw(shape2);
+        }
+
+        for (double i = -1; i < 1; i += 0.004){
+            for (double j = 1; j > -1; j += -0.004){
+                double *nInputs = new double[2]{i, j};
+                double *resp = runExempleMC(weights, nInputs, dataS);
+                //std::cout << getClass(resp, outputs) << " ";
+                double ind = getClass(resp, outputs);
+                std::cout << "i >> " << (i + 1) * 250 << "  j >> " << (j + 1) * 250 << "  index : " << ind << "\n";
+                shape.setPosition(((i + 1) * 250), ((j + 1) * 250));
+                if (ind == 0)
+                {
+                    shape.setFillColor(sf::Color::Blue);
+                }
+                else if (ind == 1)
+                {
+                    shape.setFillColor(sf::Color::Red);
+                }
+                else if (ind == 2)
+                {
+                    shape.setFillColor(sf::Color::Yellow);
+                }
+                else if (ind == 3)
+                {
+                    shape.setFillColor(sf::Color::Black);
+                }
+                window.draw(shape);
+            }
+            //std::cout << "\n";
+        }
+        window.display();
+        window2.display();
+        while (window.isOpen() && window2.isOpen()) {
+            sf::Event event;
+            window.clear();
+            window2.clear();
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window.close();
+            }
+            while (window2.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window2.close();
+            }
+        }
+    }
+}
+
 void notLinearThreeClasses()
 {
     double examples = 1000;
     double inputs = 2;
-    double hiddensNeuron = 1;
-    double hiddensLayers = 1;
+    double hiddensNeuron = 30;
+    double hiddensLayers = 3;
     double outputs = 3;
     double *weights;
     double *dataLinear;
@@ -353,10 +562,10 @@ void notLinearThreeClasses()
     auto dataS = new double[4] {inputs, hiddensNeuron, hiddensLayers, outputs};
 
 
-    weights = ClassificationMC(dataLinear, dataLinearRes, dataArr, dataS, 1000, 0.1, weights);
+    weights = ClassificationMC(dataLinear, dataLinearRes, dataArr, dataS, 1200, 0.0004, weights);
     sf::RenderWindow window(sf::VideoMode(500, 500), "3 M Cross");
     sf::CircleShape shape(1.f);
-    sf::RenderWindow window2(sf::VideoMode(500, 500), "Croix");
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "3 M Cross");
     sf::CircleShape shape2(1.f);
 
     while (window.isOpen() && window2.isOpen())
@@ -434,11 +643,11 @@ void simpleLinear()
 {
     double examples = 3;
     double inputs = 2;
-    double hiddensNeuron = 2;
-    double hiddensLayers = 2;
+    double hiddensNeuron = 1;
+    double hiddensLayers = 1;
     double outputs = 2;
     double *weights;
-    auto data = new double[(int)(examples * inputs)] {-1, -1, 0, 1, 1, 1};
+    auto data = new double[(int)(examples * inputs)] {0.5, 0.7, 0, 0.6, 0.9, 0.6};
     auto dataResp = new double[(int)(examples * outputs)] {1, -1, -1, 1, -1, 1};
 
     auto totalWeightUnit = (int)((inputs + 1) * ((hiddensNeuron + 1) - 1) + ((hiddensNeuron + 1) * ((hiddensNeuron + 1) - 1) * (hiddensLayers - 1)) + (hiddensNeuron + 1) * outputs) + 1;
@@ -455,7 +664,8 @@ void simpleLinear()
 
     sf::RenderWindow window(sf::VideoMode(500, 500), "Lineaire Simple");
     sf::CircleShape shape(1.f);
-    shape.setFillColor(sf::Color::Green);
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "Lineaire Simple");
+    sf::CircleShape shape2(3.f);
 
     while (window.isOpen())
     {
@@ -466,6 +676,18 @@ void simpleLinear()
         {
             if (event.type == sf::Event::Closed)
                 window.close();
+        }
+
+        for (int z = 0; z < examples * outputs; z += outputs)
+        {
+            shape2.setFillColor(sf::Color::Green);
+            shape2.setPosition((int)((data[z] + 1) * 250) , (int)((data[z + 1] + 1) * 250) );
+            //std::cout << "((int)((data["<< z << "] + 1) * 250) => " << (int)((data[z] + 1) * 250) << " && ((int)((data[" << z + 1 << "] + 1) * 250) => " << (int)((data[z + 1] + 1) * 250) << "\n";
+            if (dataResp[z] == 1)
+            {
+                shape2.setFillColor(sf::Color::Blue);
+            }
+            window2.draw(shape2);
         }
 
         for (double i = -1; i < 1; i += 0.004){
@@ -484,6 +706,20 @@ void simpleLinear()
             }
         }
         window.display();
+        window2.display();
+        while (window.isOpen() && window2.isOpen()) {
+            sf::Event event;
+            window.clear();
+            window2.clear();
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window.close();
+            }
+            while (window2.pollEvent(event)) {
+                if (event.type == sf::Event::Closed)
+                    window2.close();
+            }
+        }
     }
 }
 
@@ -528,9 +764,9 @@ void linearMultiple()
     weights = ClassificationMC(datacross, datacrossRes, dataArr, dataS, 1000, 0.01, weights);
 
 
-    sf::RenderWindow window(sf::VideoMode(500, 500), "Croix");
+    sf::RenderWindow window(sf::VideoMode(500, 500), "Lineaire Multiple");
     sf::CircleShape shape(1.f);
-    sf::RenderWindow window2(sf::VideoMode(500, 500), "Croix");
+    sf::RenderWindow window2(sf::VideoMode(500, 500), "Lineaire Multiple");
     sf::CircleShape shape2(1.f);
 
     while (window.isOpen() && window2.isOpen())
@@ -589,16 +825,20 @@ void linearMultiple()
     }
 }
 
+
+
 int main(int argc, char* argv[]) {
     srand(static_cast<unsigned int>(time(0)));
 
+    //linearDimensionSimple();
     //linearMultiple();
     //tryXor();
     //tryCross();
     //simpleLinear();
-    notLinearThreeClasses(); // WIP
+    notLinearThreeClasses();
     //regressionLinear();
     //regressionTd();
+    //multiClassLinear();
 
     return 0;
 }
