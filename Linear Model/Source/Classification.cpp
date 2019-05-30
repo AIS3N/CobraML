@@ -11,7 +11,7 @@ int predict_classification(
 	{
 		res += W[i + 1] * XToPredict[i];
 	}
-	return res >= 0 ? 1.0 : 0.0;
+	return res >= 0 ? 1 : 0;
 }
 
 int g(double* W, double* X, int inputCountPerSample)
@@ -19,7 +19,7 @@ int g(double* W, double* X, int inputCountPerSample)
 	double res = 0;
 	for (int i = 0; i < inputCountPerSample; i++)
 		res += W[i] * X[i];
-	return res > 0 ? 1 : -1;
+	return res >= 0 ? 1 : -1;
 }
 
 void fit_classification_rosenblatt_rule(
@@ -32,18 +32,19 @@ void fit_classification_rosenblatt_rule(
 	int epochs
 )
 {
+	double** XTrain = add_bias(XTrainInput, inputCountPerSample, sampleCount);
 	for (int i = 0; i < epochs; i++)
 	{
-		printf("Iteration numero : %d\n", i + 1);
 		for (int k = 0; k < sampleCount; k++)
 		{
-			double* XTrain = add_bias(XTrainInput[k], inputCountPerSample);
-			double out = g(W, XTrain, inputCountPerSample);
-
-			for (int j = 0; j < inputCountPerSample; j++)
+			int out = g(W, XTrain[k], inputCountPerSample + 1);
+			for (int j = 0; j < inputCountPerSample + 1; j++)
 			{
-				W[j] = W[j] + alpha * (YTrain[k] - out) * XTrain[j];
+				W[j] = W[j] + alpha * (YTrain[k] - out) * XTrain[k][j];
 			}
+			//printf("\n W0 : %f\n W1 : %f\n W2 : %f\n", W[0], W[1], W[2]);
 		}
+		printf("Iteration numero : %d\n", i + 1);
 	}
+	//free_bias(XTrain, sampleCount);
 }
