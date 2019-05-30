@@ -830,7 +830,6 @@ void linearMultiple()
 int main(int argc, char* argv[]) {
     srand(static_cast<unsigned int>(time(0)));
 
-    //linearDimensionSimple();
     //linearMultiple();
     //tryXor();
     //tryCross();
