@@ -25,13 +25,37 @@ struct playerData
 	double		player_value;
 };
 
+struct dataParam
+{
+	int params;
+	int examples;
+};
+
 void printVector(std::vector<std::vector<std::string> > vectorData) {
 	for (int i = 0; i < vectorData.size(); i++)
 	{
 		for (int j = 0; j < vectorData[i].size(); j++)
 		{
-			std::cout << vectorData[i][j] << " / ";
+			std::cout << vectorData[i][j] << " ";
 		}
+		std::cout << "\n";
+	}
+}
+
+void printPlayerVector(std::vector<playerData> playerData) {
+	for (int i = 0; i < playerData.size(); i++)
+	{
+		std::cout << playerData[i].name << " ";
+		std::cout << playerData[i].pos << " ";
+		std::cout << playerData[i].g << " ";
+		std::cout << playerData[i].pts << " ";
+		std::cout << playerData[i].ast << " ";
+		std::cout << playerData[i].reb << " ";
+		std::cout << playerData[i].stl << " ";
+		std::cout << playerData[i].blk << " ";
+		std::cout << playerData[i].tov << " ";
+		std::cout << playerData[i].fgp << " ";
+		std::cout << playerData[i].player_value << " ";
 		std::cout << "\n";
 	}
 }
@@ -59,7 +83,7 @@ std::vector<playerData> extractData(std::vector<std::vector<std::string> > vecto
 			player.stl = (double)(stod(vectorData[i][48]) / games);
 			player.blk = (double)(stod(vectorData[i][49]) / games);
 			player.tov = (double)(stod(vectorData[i][50]) / games);
-			player.player_value = (double)(stod(vectorData[i][53]) / games);
+			player.player_value = floor((double)(stod(vectorData[i][53]) / 4));
 			if (vectorData[i][33] != "")
 				player.fgp = (double)(stod(vectorData[i][33]));
 			else
@@ -90,12 +114,57 @@ std::vector<std::vector<std::string> > readCSV(std::string file) {
 	return vectorData;
 }
 
+double *inputReturn(std::vector<playerData> data, dataParam dataparams) {
+	static const int inputs_size = 9 * 500; // à modif avec dataparams
+	double inputs[inputs_size];
+	int count = 0;
+	for (int i = 0; i < data.size(); i++) {
+		   inputs[count++] = data[i].g;
+		   inputs[count++] = data[i].pts;
+		   inputs[count++] = data[i].ast;
+		   inputs[count++] = data[i].reb;
+		   inputs[count++] = data[i].stl;
+		   inputs[count++] = data[i].blk;
+		   inputs[count++] = data[i].tov;
+		   inputs[count++] = data[i].fgp;
+	}
+	return inputs;
+}
+
+double *outputReturn(std::vector<playerData> data, dataParam dataparams) {
+	static const int outputs_size = 5 * 116;
+	static double outputs[outputs_size];
+	int count = 0;
+	for (int i = 0; i < data.size(); i++) {
+		for (int n = 1; n < 6; n++) {
+			if (n == data[i].player_value)
+				outputs[count++] = 1;
+			else 
+				outputs[count++] = -1;
+		}
+	}
+	return outputs;
+}
+
+void printDoubleArr(double *arr, int size) {
+	for (int i = 0; i < size; i++) {
+		std::cout << arr[i] << ",";
+	}
+}
+
 int main()
 {
+	double *outputs;
+	dataParam dataparam;
+	dataparam.examples = 116;
+	dataparam.params = 8;
 	std::vector<playerData> vectorPlayer;
 	std::vector<std::vector<std::string> > vectorData;
 	vectorData = readCSV("players_data2017.csv");
 	vectorPlayer = extractData(vectorData);
-	//printVector(vectorData);
+	int size = dataparam.params * vectorPlayer.size();
+	printPlayerVector(vectorPlayer);
+	printDoubleArr(inputReturn(vectorPlayer, dataparam), size);
+	printDoubleArr(outputReturn(vectorPlayer, dataparam), 5 * 116);
 	return 0;
 }
