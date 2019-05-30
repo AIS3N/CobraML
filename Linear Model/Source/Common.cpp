@@ -17,15 +17,16 @@ double* create_linear_model(int inputCountPerSample)
 	return W;
 }
 
-double* add_bias(double* X, int cnt)
+double** add_bias(double** X, int inputcnt, int samplecnt)
 {
-	double* XTrain = new double[cnt + 1];
-
-	XTrain[0] = 1;
-
-	for (int i = 0; i < cnt; i++)
-		XTrain[i + 1] = X[i];
-
-	return XTrain;
+	double** XBias = new double*[samplecnt + 1];
+	for (int i = 0; i < samplecnt; i++)
+		XBias[i] = new double[inputcnt + 1]{1, X[i][0], X[i][1]};
+	return XBias;
 }
 
+void free_bias(double** X, int samplecnt){
+	for (int i = 0; i < samplecnt; i++)
+		delete [] X[i];
+	delete [] X;
+}
