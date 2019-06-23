@@ -152,7 +152,7 @@ void printDoubleArr(double *arr, int size) {
 	}
 }
 
-int main()
+double* ToMLP(int mode)
 {
 	double *outputs;
 	dataParam dataparam;
@@ -163,8 +163,9 @@ int main()
 	vectorData = readCSV("players_data2017.csv");
 	vectorPlayer = extractData(vectorData);
 	int size = dataparam.params * vectorPlayer.size();
-	printPlayerVector(vectorPlayer);
-	printDoubleArr(inputReturn(vectorPlayer, dataparam), size);
-	printDoubleArr(outputReturn(vectorPlayer, dataparam), 5 * 116);
-	return 0;
+	if (mode == 1)
+		return inputReturn(vectorPlayer, dataparam);
+	else if (mode == 2)
+		return outputReturn(vectorPlayer, dataparam);
+	return outputs;
 }

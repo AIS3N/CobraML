@@ -1,3 +1,6 @@
+#ifndef __DATASET_H_INCLUDED__
+#define __DATASET_H_INCLUDED__
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -22,3 +25,5 @@ struct playerData
 	double		fgp;
 	double		player_value;
 };
+
+#endif

@@ -336,8 +336,10 @@ extern "C" {
          * double error:                taux d'erreur a chaque passage sur l'ensemble des inputs
          * int iterations:              nombre d'itérations
          */
-        double* dataInputs[(int)dataArr[0] / (int)dataS[0]];
-        double* dataRespInputs[(int)dataArr[1] / (int)dataS[3]];
+		double** dataInputs;
+		double** dataRespInputs;
+        dataInputs = new double*[(int)dataArr[0] / (int)dataS[0]];
+        dataRespInputs = new double*[(int)dataArr[1] / (int)dataS[3]];
         for (int i = 0; i < (int)(dataArr[0] / dataS[0]); i++)
             dataInputs[i] = new double[(int)dataS[0]];
         for (int i = 0; i < (int)(dataArr[1] / dataS[3]); i++)

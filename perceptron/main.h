@@ -6,6 +6,7 @@
 #include <math.h>
 #include <cmath>
 #include <SFML/Graphics.hpp>
+#include "dataset.h"
 #include "MultiNeuron.h"
 
 #endif
