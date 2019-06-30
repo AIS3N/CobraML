@@ -99,6 +99,7 @@ std::vector<std::vector<std::string> > readCSV(std::string file) {
 	std::vector<std::vector<std::string> > vectorData;
 	sFile.open("./players_data2017.csv");
 	if (sFile.is_open()) {
+		//std::cout << "File opened" << std::endl;
 		while (std::getline(sFile, line)) {
 			std::string line_value;
 			std::vector<std::string> line_values;
@@ -114,9 +115,10 @@ std::vector<std::vector<std::string> > readCSV(std::string file) {
 }
 
 double *inputReturn(std::vector<playerData> data, dataParam dataparams) {
-	static const int inputs_size = 9 * 500; // à modif avec dataparams
-	double inputs[inputs_size];
+	static const int inputs_size = 8 * 135; // à modif avec dataparams
+	double *inputs = new double[inputs_size];
 	int count = 0;
+	//std::cout <<  "Data Size:" << data.size() << std::endl;
 	for (int i = 0; i < data.size(); i++) {
 		   inputs[count++] = data[i].g;
 		   inputs[count++] = data[i].pts;
@@ -127,11 +129,15 @@ double *inputReturn(std::vector<playerData> data, dataParam dataparams) {
 		   inputs[count++] = data[i].tov;
 		   inputs[count++] = data[i].fgp;
 	}
+	std::cout << "Input ToMLP:" << std::endl;
+	for (int i = 0; i < inputs_size; i++) {
+		std::cout << inputs[i] << std::endl;
+	}
 	return inputs;
 }
 
 double *outputReturn(std::vector<playerData> data, dataParam dataparams) {
-	static const int outputs_size = 5 * 116;
+	static const int outputs_size = 5 * 135;
 	static double outputs[outputs_size];
 	int count = 0;
 	for (int i = 0; i < data.size(); i++) {
@@ -142,6 +148,10 @@ double *outputReturn(std::vector<playerData> data, dataParam dataparams) {
 				outputs[count++] = -1;
 		}
 	}
+	//std::cout << "Ouput :" << std::endl;
+	//for (int i = 0; i < outputs_size; i++) {
+	//	std::cout << outputs[i] << std::endl;
+	//}
 	return outputs;
 }
 

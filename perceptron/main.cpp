@@ -352,18 +352,26 @@ void tryCross()
 
 void tryCobraPredict()
 {
-	double examples = 500;
-	double inputs = 2;
-	double hiddensNeuron = 4;
-	double hiddensLayers = 1;
-	double outputs = 2;
+	double examples = 135;
+	double inputs = 8;
+	double hiddensNeuron = 6;
+	double hiddensLayers = 3;
+	double outputs = 5;
 	double *weights;
+	int		iterations = 1000;
+	double	learning_rate = 0.005;
 
 	double *datacross;
 	datacross = ToMLP(1);
+	//std::cout << "Taille datacross: " << 135 * 8 << std::endl;
+	//for (int i = 0; i < 135 * 8; i++) {
+		//std::cout << datacross[i] << std::endl;
+	//}
 
 	double *datacrossRes;
 	datacrossRes = ToMLP(2);
+
+	//std::cout << "Taille : " << sizeof(datacrossRes) << std::endl;
 
 	auto totalWeightUnit = (int)((inputs + 1) * ((hiddensNeuron + 1) - 1) + ((hiddensNeuron + 1) * ((hiddensNeuron + 1) - 1) * (hiddensLayers - 1)) + (hiddensNeuron + 1) * outputs) + 1;
 	weights = new double[totalWeightUnit];
@@ -376,67 +384,11 @@ void tryCobraPredict()
 	auto dataS = new double[4]{ inputs, hiddensNeuron, hiddensLayers, outputs };
 
 
-	weights = ClassificationMC(datacross, datacrossRes, dataArr, dataS, 1000, 0.01, weights);
-
-
-	sf::RenderWindow window(sf::VideoMode(500, 500), "Cobra Prediction");
-	sf::CircleShape shape(1.f);
-	sf::RenderWindow window2(sf::VideoMode(500, 500), "Cobra Prediction");
-	sf::CircleShape shape2(1.f);
-
-	while (window.isOpen() && window2.isOpen())
-	{
-		sf::Event event;
-		window.clear();
-
-		while (window.pollEvent(event))
-		{
-			if (event.type == sf::Event::Closed)
-				window.close();
-		}
-
-		for (int z = 0; z < examples * outputs; z += outputs)
-		{
-			shape2.setFillColor(sf::Color::Green);
-			shape2.setPosition((int)((datacross[z] + 1) * 250), (int)((datacross[z + 1] + 1) * 250));
-			if (datacrossRes[z] == 1)
-			{
-				shape2.setFillColor(sf::Color::Blue);
-			}
-			window2.draw(shape2);
-		}
-
-		for (double i = -1; i < 1; i += 0.004) {
-			for (double j = 1; j > -1; j += -0.004) {
-				shape.setFillColor(sf::Color::Green);
-				double *nInputs = new double[2]{ i, j };
-				double *resp = runExempleMC(weights, nInputs, dataS);
-				//std::cout << getClass(resp, outputs) << " ";
-				double ind = getClass(resp, outputs);
-				shape.setPosition(((i + 1) * 250), ((j + 1) * 250));
-				if (ind == 0)
-				{
-					shape.setFillColor(sf::Color::Blue);
-				}
-				window.draw(shape);
-			}
-			//std::cout << "\n";
-		}
-		window.display();
-		window2.display();
-		while (window.isOpen() && window2.isOpen()) {
-			sf::Event event;
-			window.clear();
-			window2.clear();
-			while (window.pollEvent(event)) {
-				if (event.type == sf::Event::Closed)
-					window.close();
-			}
-			while (window2.pollEvent(event)) {
-				if (event.type == sf::Event::Closed)
-					window2.close();
-			}
-		}
+	weights = ClassificationMC(datacross, datacrossRes, dataArr, dataS, iterations, learning_rate, weights);
+	double* sample = new double[8]{68, 5.97, 0.5634, 1.23, 0.5423, 0.11, 0.34, 0.35};
+	double* res = runExempleMC(weights, sample, dataS);
+	for (int i = 0; i < 5; i++) {
+		std::cout << "Player " << i + 1 << " stars: " << res[i] << std::endl;
 	}
 }
 

@@ -356,7 +356,7 @@ extern "C" {
         for (int i = 0; i < dataArr[1]; i += dataS[3])
             for (int j = 0; j < dataS[3]; j++) {
                 dataRespInputs[i == 0 ? 0 : i / (int)dataS[3]][j] = arrDataResp[i + j];
-                std::cout << "dataRespInputs[" << (i == 0 ? 0 : i / (int)dataS[3]) << "][" << j << "] = " << dataRespInputs[i == 0 ? 0 : i / (int)dataS[3]][j] << "\n";
+                //std::cout << "dataRespInputs[" << (i == 0 ? 0 : i / (int)dataS[3]) << "][" << j << "] = " << dataRespInputs[i == 0 ? 0 : i / (int)dataS[3]][j] << "\n";
             }
 
         auto data = new data_s();
