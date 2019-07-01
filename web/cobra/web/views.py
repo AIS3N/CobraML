@@ -23,10 +23,10 @@ def dataset(request):
             name = form.cleaned_data['name']
             layers = form.cleaned_data['layers']
             neurons = form.cleaned_data['neurons']
-            file = form.cleaned_data['file']
+            dataset = form.cleaned_data['dataset']
             w = np.random.uniform(0,1,10)
             #print(w)
-            m = ModelX(name=name, layers=layers, neurons=neurons, file=file, weights=w)
+            m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset, weights=w)
             m.save()
             return HttpResponseRedirect('/')
 

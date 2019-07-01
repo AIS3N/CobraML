@@ -3,7 +3,7 @@
 
 {% block content %}
 
-<form action="" method="post" class="form">
+<form action="{% url "dataset" %}" method="post" class="form">
     {% csrf_token %}
     {% bootstrap_form form %}
     {% buttons %}

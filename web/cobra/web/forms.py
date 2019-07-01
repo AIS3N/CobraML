@@ -13,7 +13,8 @@ class PlayerStatsForm(forms.Form):
     tov = forms.IntegerField()
     fgp = forms.IntegerField()
 
-class ModelXForm(ModelForm):
-    class Meta:
-         model = ModelX
-         fields = ['name', 'layers', 'neurons', 'dataset']
+class ModelXForm(forms.Form):
+    name = forms.CharField(max_length=100)
+    layers = forms.IntegerField()
+    neurons = forms.IntegerField()
+    dataset = forms.FileField()
