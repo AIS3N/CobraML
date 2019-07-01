@@ -32,15 +32,15 @@ void fit_classification_rosenblatt_rule(
 	int epochs
 )
 {
-	double** XTrain = add_bias(XTrainInput, inputCountPerSample, sampleCount);
+	//double* XTrain = add_bias(XTrainInput, inputCountPerSample, sampleCount);
 	for (int i = 0; i < epochs; i++)
 	{
 		for (int k = 0; k < sampleCount; k++)
 		{
-			int out = g(W, XTrain[k], inputCountPerSample + 1);
+			int out = g(W, XTrainInput[k], inputCountPerSample + 1);
 			for (int j = 0; j < inputCountPerSample + 1; j++)
 			{
-				W[j] = W[j] + alpha * (YTrain[k] - out) * XTrain[k][j];
+				W[j] = W[j] + alpha * (YTrain[k] - out) * XTrainInput[k][j];
 			}
 			//printf("\n W0 : %f\n W1 : %f\n W2 : %f\n", W[0], W[1], W[2]);
 		}

@@ -4,6 +4,6 @@
 #include "Common.h"
 
 double predict_regression(double*, double*, int);
-void fit_regression(double*, double**, int, int, double*);
+void fit_regression(double*, double*, int, int, double*);
 
 #endif

@@ -1,9 +1,12 @@
 #include "../Header/Regression.h"
 
+using namespace Eigen;
+
 double predict_regression(
 	double *W,
 	double *XToPredict,
-	int inputCountPerSample)
+	int inputCountPerSample
+)
 {
 	double res = W[0];
 	for (int i = 0; i < inputCountPerSample; i++)
@@ -15,26 +18,19 @@ double predict_regression(
 
 void fit_regression(
 	double *W,
-	double **XTrainInput,
+	double *XTrainInput,
 	int sampleCount,
 	int inputCountPerSample,
 	double *YTrain
 	)
 {
-	//Probleme memoire eigen
-	//double** XTrain = add_bias(XTrainInput, inputCountPerSample, sampleCount);
-	// for (int i = 0; i < sampleCount; i++)
-	// {
-	// 	for (int j = 0; j < inputCountPerSample; j++)
-	// 	{
-	// 		m << XTrain[i][j];
-	// 	}
-	// }
-	//std::cout << m << std::endl;
+	double* Bias = add_bias(XTrainInput, sampleCount, inputCountPerSample);
+	MatrixXd XMatrix = Map<Matrix<double, Dynamic, Dynamic, RowMajor>>(Bias, sampleCount, inputCountPerSample);
+	MatrixXd YMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, sampleCount, 1);
+	MatrixXd WMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, inputCountPerSample, 1);
 
-	//Convertir X et Y en matrice
-	//Transpose de X = Xt
-	//Inverse de (Xt * X) = inv
-	//W = inv * Xt * Y
-	//Convertir matrice en double*
+	while ()
+		WMatrix = ((XMatrix.transpose() * XMatrix).inverse() * XMatrix.transpose()) * YMatrix;
+
+	Map<MatrixXd>(W, WMatrix.rows(), WMatrix.cols()) = WMatrix;
 }

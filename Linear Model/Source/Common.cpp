@@ -1,5 +1,7 @@
 #include "../Header/Common.h"
 
+using Eigen::MatrixXd;
+
 double RandomFloat(double a, double b) {
 	std::random_device rd;
 	std::default_random_engine e(rd());
@@ -17,16 +19,30 @@ double* create_linear_model(int inputCountPerSample)
 	return W;
 }
 
-double** add_bias(double** X, int inputcnt, int samplecnt)
+double* add_bias(double* X, int samplecnt, int inputcnt)
 {
-	double** XBias = new double*[samplecnt + 1];
-	for (int i = 0; i < samplecnt; i++)
-		XBias[i] = new double[inputcnt + 1]{1, X[i][0], X[i][1]};
+	int len = samplecnt * (inputcnt + 1);
+	int cnt = 0;
+	double* XBias = new double[len];
+	for (int i = 0; i < len; i++)
+	{
+		if (i % (inputcnt + 1) == 0) {
+			XBias[i] = 1;
+			cnt++;
+		}
+		else {
+			XBias[i] = X[i - cnt];
+		}
+	}
 	return XBias;
 }
 
-void free_bias(double** X, int samplecnt){
-	for (int i = 0; i < samplecnt; i++)
-		delete [] X[i];
-	delete [] X;
+MatrixXd to_matrix(double* X, int samplecnt, int inputcnt) {
+	int len = samplecnt * (inputcnt + 1);
+	for (int i = 0; i < len; i++)
+	{
+
+	}
+	Eigen::MatrixXd m(2, 2);
+	return m;
 }

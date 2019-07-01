@@ -88,37 +88,16 @@ void c_linear_multiple()
 void r_linear_simple()
 {
 	double* W = create_linear_model(2);
-	int nb_x = 3;
-	double** X = new double*[nb_x];
-	double Y[3] = { -1.0, -1.0, 1.0 };
-	for (int i = 0; i < nb_x; i++)
-		X[i] = new double[2];
+	const int samplecnt = 2;
+	const int inputcnt = 1;
+	double X[] = { 1, 2 };
+	double Y[] = { 2, 3 };
 
-	X[0][0] = 1.0;
-	X[0][1] = 1.0;
+	fit_regression(W, X, samplecnt, inputcnt, Y);
 
-	X[1][0] = 0;
-	X[1][1] = 1.0;
-
-	X[2][0] = -1.0;
-	X[2][1] = -1.0;
-
-	fit_regression(W, X, nb_x, 2, Y);
-
-	for (double i = 1; i >= -1; i -= 0.1) {
-		for (double j = -1; j <= 1; j += 0.1) {
-			double *input = new double[2]{ j, i };
-			double resp = predict_regression(W, input, 2);
-			std::cout << resp << " ";
-		}
-		std::cout << "\n";
-
-	}
-
-	for (int i = 0; i < nb_x; i++)
-		delete [] X[i];
-	delete [] X;
-	delete [] W;
+	double* inp = new double[1]{ 1 };
+	double resp = predict_regression(W, inp, 1);
+	std::cout << resp << " ";
 }
 
 int main()
@@ -126,9 +105,11 @@ int main()
 	//Decommenter les fonction de test pour les utiliser.
 
 	//c_linear_multiple();
-	c_linear_simple();
-	
+	//c_linear_simple();
 	//r_linear_simple [NOT WORKING EIGEN ISSUE]
 
+	r_linear_simple();
+
+	std::cin.get();
 	return 1;
 }
