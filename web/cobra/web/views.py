@@ -14,6 +14,7 @@ def index(request):
 
 def dataset(request):
     template = loader.get_template('web/dataset.html')
+    models = ModelX.objects.all()
     if request.method == 'POST':
         # create a form instance and populate it with data from the request:
         form = ModelXForm(request.POST)
@@ -24,17 +25,24 @@ def dataset(request):
             layers = form.cleaned_data['layers']
             neurons = form.cleaned_data['neurons']
             dataset = form.cleaned_data['dataset']
-            w = np.random.uniform(0,1,10)
+            #print(dataset)
+            w = [1, 3, 4, 4]
             #print(w)
-            m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset, weights=w)
+            m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset)
             m.save()
-            return HttpResponseRedirect('/')
+            context = {
+                'success': True,
+                'form' : ModelXForm(),
+                'models' : models
+            }
+            return HttpResponse(template.render(context, request))
 
     # if a GET (or any other method) we'll create a blank form
     else:
         form = ModelXForm()
     context = {
-        'form': form
+        'form': form,
+        'models' : models
     }
     return HttpResponse(template.render(context, request))
 

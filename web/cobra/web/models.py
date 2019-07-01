@@ -6,8 +6,4 @@ class ModelX(models.Model):
     layers = models.IntegerField()
     neurons = models.IntegerField()
     dataset = models.FileField()
-    weights = ArrayField(
-        ArrayField(
-            models.IntegerField()
-        )
-    )
+    #weights = ArrayField(models.IntegerField(), null=True)

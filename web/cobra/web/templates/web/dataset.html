@@ -3,12 +3,43 @@
 
 {% block content %}
 
-<form action="{% url "dataset" %}" method="post" class="form">
-    {% csrf_token %}
-    {% bootstrap_form form %}
-    {% buttons %}
-        <button type="submit" class="btn btn-primary">Submit</button>
-    {% endbuttons %}
-</form>
+{% if success %}
+  <div class="alert alert-success" role="alert">
+      Model saved
+  </div>
+{% endif %}
+<h4>Add Model</h4>
+  <form action="{% url "dataset" %}" method="post" class="form">
+    <div class="form-group">
+      {% csrf_token %}
+      {% bootstrap_form form %}
+      {% buttons %}
+          <button type="submit" class="btn btn-primary">Submit</button>
+      {% endbuttons %}
+      </div>
+  </form>
+  <div>
+    <h4>Saved Models</h4>
+        <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Layers</th>
+          <th scope="col">Neurons</th>
+          <th scope="col">Dataset</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in models %}
+        <tr>
+          <th>{{ m.name }}</th>
+          <td>{{ m.layers }}</td>
+          <td>{{ m.neurons }}</td>
+          <td>{{ m.dataset }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
 {% endblock %}

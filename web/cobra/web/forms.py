@@ -15,6 +15,6 @@ class PlayerStatsForm(forms.Form):
 
 class ModelXForm(forms.Form):
     name = forms.CharField(max_length=100)
-    layers = forms.IntegerField()
-    neurons = forms.IntegerField()
-    dataset = forms.FileField()
+    layers = forms.IntegerField(required=False)
+    neurons = forms.IntegerField(required=False)
+    dataset = forms.FileField(required=False)
