@@ -354,12 +354,12 @@ void tryCobraPredict()
 {
 	double examples = 135;
 	double inputs = 8;
-	double hiddensNeuron = 6;
-	double hiddensLayers = 3;
+	double hiddensNeuron = 3;
+	double hiddensLayers = 4;
 	double outputs = 5;
 	double *weights;
 	int		iterations = 1000;
-	double	learning_rate = 0.005;
+	double	learning_rate = 0.0001;
 
 	double *datacross;
 	datacross = ToMLP(1);
@@ -387,6 +387,8 @@ void tryCobraPredict()
 	weights = ClassificationMC(datacross, datacrossRes, dataArr, dataS, iterations, learning_rate, weights);
 	double* sample = new double[8]{68, 5.97, 0.5634, 1.23, 0.5423, 0.11, 0.34, 0.35};
 	double* res = runExempleMC(weights, sample, dataS);
+	std::cout << "\nPlayer Rank Estimation \n";
+	std::cout << "-------------------------------\n";
 	for (int i = 0; i < 5; i++) {
 		std::cout << "Player " << i + 1 << " stars: " << res[i] << std::endl;
 	}
