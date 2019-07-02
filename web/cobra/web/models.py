@@ -7,3 +7,7 @@ class ModelX(models.Model):
     neurons = models.IntegerField()
     dataset = models.FileField()
     #weights = ArrayField(models.IntegerField(), null=True)
+
+class Weight(models.Model):
+    value = models.IntegerField()
+    model = models.ForeignKey(ModelX, on_delete=models.CASCADE)

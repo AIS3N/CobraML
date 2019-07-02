@@ -27,6 +27,7 @@
           <th scope="col">Layers</th>
           <th scope="col">Neurons</th>
           <th scope="col">Dataset</th>
+          <th scope="col">Weights</th>
         </tr>
       </thead>
       <tbody>
@@ -36,6 +37,15 @@
           <td>{{ m.layers }}</td>
           <td>{{ m.neurons }}</td>
           <td>{{ m.dataset }}</td>
+          <td>
+            <ul>
+              {% for w in weights %}
+                {% if w.model == m %}
+                  <li>{{ w.value }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </td>
         </tr>
       {% endfor %}
       </tbody>

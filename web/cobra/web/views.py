@@ -15,6 +15,7 @@ def index(request):
 def dataset(request):
     template = loader.get_template('web/dataset.html')
     models = ModelX.objects.all()
+    weights = Weight.objects.all()
     if request.method == 'POST':
         # create a form instance and populate it with data from the request:
         form = ModelXForm(request.POST)
@@ -30,10 +31,15 @@ def dataset(request):
             #print(w)
             m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset)
             m.save()
+            for item in w:
+                w = Weight(value=item, model=m)
+                w.save()
+
             context = {
                 'success': True,
                 'form' : ModelXForm(),
-                'models' : models
+                'models' : models,
+                'weights' : weights
             }
             return HttpResponse(template.render(context, request))
 
@@ -42,7 +48,8 @@ def dataset(request):
         form = ModelXForm()
     context = {
         'form': form,
-        'models' : models
+        'models' : models,
+        'weights' : weights
     }
     return HttpResponse(template.render(context, request))
 
