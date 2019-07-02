@@ -24,13 +24,12 @@ void fit_regression(
 	double *YTrain
 	)
 {
-	double* Bias = add_bias(XTrainInput, sampleCount, inputCountPerSample);
+	double* Bias = add_bias_r(XTrainInput, sampleCount, inputCountPerSample);
 	MatrixXd XMatrix = Map<Matrix<double, Dynamic, Dynamic, RowMajor>>(Bias, sampleCount, inputCountPerSample);
 	MatrixXd YMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, sampleCount, 1);
 	MatrixXd WMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, inputCountPerSample, 1);
 
-	while ()
-		WMatrix = ((XMatrix.transpose() * XMatrix).inverse() * XMatrix.transpose()) * YMatrix;
+	WMatrix = ((XMatrix.transpose() * XMatrix).inverse() * XMatrix.transpose()) * YMatrix;
 
 	Map<MatrixXd>(W, WMatrix.rows(), WMatrix.cols()) = WMatrix;
 }
