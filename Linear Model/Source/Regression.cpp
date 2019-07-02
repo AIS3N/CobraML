@@ -2,7 +2,7 @@
 
 using namespace Eigen;
 
-double predict_regression(
+SUPEREXPORT double predict_regression(
 	double *W,
 	double *XToPredict,
 	int inputCountPerSample
@@ -16,7 +16,7 @@ double predict_regression(
 	return res;
 }
 
-void fit_regression(
+SUPEREXPORT void fit_regression(
 	double *W,
 	double *XTrainInput,
 	int sampleCount,

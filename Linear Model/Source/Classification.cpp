@@ -1,6 +1,6 @@
 #include "../Header/Classification.h"
 
-int predict_classification(
+SUPEREXPORT int predict_classification(
 	double* W,
 	double* XToPredict,
 	int inputCountPerSample
@@ -14,7 +14,7 @@ int predict_classification(
 	return res >= 0 ? 1 : 0;
 }
 
-int g(double* W, double* X, int inputCountPerSample)
+SUPEREXPORT int g(double* W, double* X, int inputCountPerSample)
 {
 	double res = 0;
 	for (int i = 0; i < inputCountPerSample; i++)
@@ -22,7 +22,7 @@ int g(double* W, double* X, int inputCountPerSample)
 	return res >= 0 ? 1 : -1;
 }
 
-void fit_classification_rosenblatt_rule(
+SUPEREXPORT void fit_classification_rosenblatt_rule(
 	double* W,
 	double** XTrainInput,
 	int sampleCount,
