@@ -9,7 +9,9 @@
 #define SUPEREXPORT 
 #endif
 
-SUPEREXPORT double predict_regression(double*, double*, int);
-SUPEREXPORT void fit_regression(double*, double*, int, int, double*);
+extern "C" {
+	double predict_regression(double*, double*, int);
+	void fit_regression(double*, double*, int, int, double*);
+}
 
 #endif

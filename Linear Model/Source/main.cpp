@@ -4,11 +4,9 @@ void c_linear_simple()
 {
 	double* W = create_linear_model(2);
 
-	double X[] = { 1, 1, 2, 3, 3, 3 };
+	double X[] = { -1, -1, 0, 1, 1, 1};
 	double Y[] = { 1, -1, -1 };
-
-
-	fit_classification_rosenblatt_rule(W, to_2D(X, 2, 3), 3, 2, Y, 0.003, 1000);
+	fit_classification_rosenblatt_rule(W, X, 3, 2, Y, 0.01, 100);
 
 	for (double i = 1; i >= -1; i -= 0.1) {
 		for (double j = -1; j <= 1; j += 0.1) {
@@ -17,7 +15,6 @@ void c_linear_simple()
 			std::cout << resp << " ";
 		}
 		std::cout << "\n";
-
 	}
 }
 
@@ -27,27 +24,23 @@ void c_linear_multiple()
 
 
 	//exempes avec nb_x = nb exemples
-	int nb_x = 50;
+	int nb_x = 100;
 
-	//Initialisation de Y rempli ensuite dans la boucle
 	double* Y = new double[nb_x];
+	double* X = new double[nb_x];
 
-	//Valeur des exemples correspondant au schéma du modeles linéaire multiple
-	double** X = new double*[nb_x];
 	for (int i = 0; i < nb_x/2; i++){
 		double rdm1 = RandomFloat(-1, 0);
-		double rdm2 = RandomFloat(-1, 0);
-		X[i] = new double[2]{rdm1, rdm2};
+		X[i] = rdm1;
 		Y[i] = 1;
 	}
 	for (int i = nb_x/2; i < nb_x; i++){
 		double rdm1 = RandomFloat(0, 1);
-		double rdm2 = RandomFloat(0, 1);
-		X[i] = new double[2]{rdm1, rdm2};
+		X[i] = rdm1;
 		Y[i] = -1;
 	}
 
-	fit_classification_rosenblatt_rule(W, X, nb_x, 2, Y, 0.01, 10000);
+	fit_classification_rosenblatt_rule(W, X, 100, 2, Y, 0.01, 100);
 
 	for (double i = 1; i >= -1; i -= 0.1) {
 		for (double j = -1; j <= 1; j += 0.1) {
@@ -57,11 +50,6 @@ void c_linear_multiple()
 		}
 		std::cout << "\n";
 	}
-
-	for (int i = 0; i < nb_x; i++)
-		delete [] X[i];
-	delete [] X;
-	delete [] W;
 }
 
 void r_linear_simple()
@@ -84,8 +72,7 @@ int main()
 	//Decommenter les fonction de test pour les utiliser.
 
 	//c_linear_multiple();
-	c_linear_simple();
-	//r_linear_simple [NOT WORKING EIGEN ISSUE]
+    c_linear_simple();
 
 	//r_linear_simple();
 
