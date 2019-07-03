@@ -117,14 +117,22 @@ extern "C" {
     {
         // calcul du delta entre le résultat attendu et celui obtenu des outputs
         //std::cout << "\n>>>>>>>>>>>>BackProp<<<<<<<<<<<<<<\n";
+		int arg_max = -1;
+		float max = -3300;
         for (int i = 0; i < data->outputs; i++) {
             //std::cout << "data->outputs_h["<< i << "]->d = (1 - pow(" << data->outputs_h[i]->x << ", 2)) * (" << data->outputs_h[i]->x << " - " << resp[i] << ") = " << (1 - pow(data->outputs_h[i]->x, 2)) * (data->outputs_h[i]->x - resp[i]) << "\n";
-
+		
             data->outputs_h[i]->d = data->regression ? data->outputs_h[i]->x - resp[i] : (1 - pow(data->outputs_h[i]->x, 2)) * (data->outputs_h[i]->x - resp[i]);
             //data->neuronD[1 + data->hiddensLayers](i, 0) = (1 - pow(data->outputs_h[i]->x, 2)) * (data->outputs_h[i]->x - resp[i]);
             data->outputs_h[i]->error = abs(data->outputs_h[i]->x - resp[i]);
-        }
+			data->outputs_h[i]->error = 0;
+			if (data->outputs_h[i]->x > max || arg_max == -1) {
+				arg_max = i;
+				max = data->outputs_h[i]->x;
+			}
 
+        }
+		data->outputs_h[arg_max]->error = resp[arg_max] == 1 ? 1 : 0;
         // calcul du delta entre le résultat attendu et celui obtenu des neurones cachés liés aux outputs
         for (auto i = (int)((data->hiddensLayers - 1) * data->hiddens); i < (int)(data->hiddensLayers * data->hiddens); i++) {
             double deltaSum = 0;
@@ -411,6 +419,7 @@ extern "C" {
                 for (int l = 0; l < data->outputs; l++)
                     errorRate += data->outputs_h[l]->error;
             }
+			errorRate /= dataArr[0] / dataS[0];
             iterations++;
             std::cout << "Itérations : " << iterations << " - Taux d'erreur : " << errorRate << " - Taux d'apprentissage : " << alpha << "\n";
         }
