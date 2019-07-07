@@ -17,7 +17,7 @@ extern "C" {
 		return res;
 	}
 
-	void fit_regression(
+	double* fit_regression(
 		double *W,
 		double *XTrainInput,
 		int sampleCount,
@@ -26,12 +26,14 @@ extern "C" {
 	)
 	{
 		double* Bias = add_bias(XTrainInput, sampleCount, inputCountPerSample);
-		MatrixXd XMatrix = Map<Matrix<double, Dynamic, Dynamic, RowMajor>>(Bias, sampleCount, inputCountPerSample);
+		MatrixXd XMatrix = Map<Matrix<double, Dynamic, Dynamic, RowMajor>>(Bias, sampleCount, inputCountPerSample + 1);
 		MatrixXd YMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, sampleCount, 1);
-		MatrixXd WMatrix = Map<Matrix<double, Dynamic, Dynamic>>(YTrain, inputCountPerSample, 1);
+		MatrixXd WMatrix = Map<Matrix<double, Dynamic, Dynamic>>(W, inputCountPerSample + 1, 1);
 
 		WMatrix = ((XMatrix.transpose() * XMatrix).inverse() * XMatrix.transpose()) * YMatrix;
 
 		Map<MatrixXd>(W, WMatrix.rows(), WMatrix.cols()) = WMatrix;
+
+		return W;
 	}
 }

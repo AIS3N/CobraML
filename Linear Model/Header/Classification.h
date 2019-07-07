@@ -11,11 +11,9 @@
 #endif
 
 extern "C" {
-	using namespace Eigen;
-
-	int predict_classification(double*, double*, int);
+	SUPEREXPORT int predict_classification(double*, double*, int);
 	int g(double* W, double* X, int inputCountPerSample);
-	void fit_classification_rosenblatt_rule(double*, double*, int, int, double*, double, int);
+	SUPEREXPORT double* fit_classification(double*, double*, int, int, double*, double, int);
 }
 
 #endif

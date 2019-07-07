@@ -10,8 +10,8 @@
 #endif
 
 extern "C" {
-	double predict_regression(double*, double*, int);
-	void fit_regression(double*, double*, int, int, double*);
+	SUPEREXPORT double predict_regression(double*, double*, int);
+	SUPEREXPORT double* fit_regression(double*, double*, int, int, double*);
 }
 
 #endif
