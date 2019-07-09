@@ -3,6 +3,7 @@ from django.template import loader
 from .forms import *
 from .models import *
 import numpy as np
+from .mlp import trainMLP, predictMLP
 
 def index(request):
     template = loader.get_template('web/index.html')
@@ -27,6 +28,8 @@ def dataset(request):
             neurons = form.cleaned_data['neurons']
             dataset = form.cleaned_data['dataset']
             #print(dataset)
+            test = trainMLP()
+            print(test)
             w = [1, 3, 4, 4]
             #print(w)
             m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset)
