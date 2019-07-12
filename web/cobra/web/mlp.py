@@ -2,22 +2,20 @@ from ctypes import *
 import numpy as np
 import sys
 import csv
+import os
+import random
 
 def trainMLP():
-    myDll = CDLL("./dll/mlp.dll")
+    myDll = CDLL("./web/dll/mlp.dll")
 
-    inputs = 2
-    hiddenNeuron = 3
-    hiddenLayers = 2
-    outputs = 2
     inputs = 8 #Inputs a modifier si changement du nombre de stats
-    hiddenNeuron = 32
-    hiddenLayers = 4
+    hiddenNeuron = 16
+    hiddenLayers = 2
     outputs = 5 #Actuellement 5 classes
     Data = []
     DataResp = []
-    with open('../data/players2017.csv') as datasetContent:
-        csv_result = csv.reader(datasetContent, delimiter=',')
+    with open('./web/data/players2017.csv') as datasetContent:
+        csv_result = csv.reader(datasetContent, delimiter=';')
         line = 0
         for rows in csv_result:
             Data.append(int(rows[6]))
@@ -39,9 +37,7 @@ def trainMLP():
                 else:
                     DataResp.append(-1)
 
-    Data = [0, 0, 1, 1, 0, 1, 1, 0]
     DataCtypes = c_double * len(Data)
-    DataResp = [-1, 1, -1, 1, 1, -1, 1, -1]
     DataRespCtypes = c_double * len(DataResp)
     examples = len(DataResp) / outputs
     print(examples)
@@ -50,10 +46,22 @@ def trainMLP():
     DataStats = [examples * inputs, examples * outputs]
     DataStatsCtypes = c_double * len(DataStats)
     ModelCarac = [inputs, hiddenNeuron, hiddenLayers, outputs]
+    ModelCaracCtypes = c_double * len(ModelCarac)
+    WeightNum = ((inputs + 1) * ((hiddenNeuron + 1) - 1) + (
+                (hiddenNeuron + 1) * ((hiddenNeuron + 1) - 1) * (hiddenLayers - 1)) + (hiddenNeuron + 1) * outputs)
+    RandWeight = []
+    for i in range(0, WeightNum):
+        RandWeight.append(random.uniform(-1, 1))
+
+    RandWeightCtypes = c_double * len(RandWeight)
+
+    myDll.ClassificationMC.argtypes = [POINTER(c_double), POINTER(c_double), POINTER(c_double), POINTER(c_double),
+                                       c_int, c_double, POINTER(c_double)]
     myDll.ClassificationMC.restype = POINTER(c_double)
     WeightRes = myDll.ClassificationMC(DataCtypes(*Data), DataRespCtypes(*DataResp),
                                        DataStatsCtypes(*DataStats), ModelCaracCtypes(*ModelCarac),
-                                       5000, 0.001, RandWeightCtypes(*RandWeight))
+                                       1000, 0.01, RandWeightCtypes(*RandWeight))
+
     return WeightRes
 
 
