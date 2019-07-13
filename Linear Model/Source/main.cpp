@@ -74,16 +74,18 @@ void c_linear_multiple()
 		0.34939193,  0.7873554 ,  0.24856463,  0.21148313,  0.19168038,
 		0.43283917,  0.0735788 ,  0.16238987,  0.31226034,  0.0809982 };
 
-	W = fit_classification(W, X, 100, 2, Y, 0.01, 1000);
+	double* tmp = k_means(2, 100, X, 100, 2);
+
+	//W = fit_classification(W, X, 100, 2, Y, 0.01, 1000);
 	
-	for (double i = 1; i >= -1; i -= 0.1) {
+	/*for (double i = 1; i >= -1; i -= 0.1) {
 		for (double j = -1; j <= 1; j += 0.1) {
 			double *input = new double[2]{ j, i };
 			double resp = predict_classification(W, input, 2);
 			std::cout << resp << " ";
 		}
 		std::cout << "\n";
-	}
+	}*/
 }
 
 void r_linear_simple()

@@ -4,5 +4,6 @@
 #include "Common.h"
 #include "Classification.h"
 #include "Regression.h"
+#include "KMeans.h"
 
 #endif
