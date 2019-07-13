@@ -335,6 +335,10 @@ extern "C" {
         std::cout << "DataResplength : " << sizeof(arrDataResp) << "\n";
         std::cout << "WeightLength : " << sizeof(weights) << "\n";
 
+        std::ofstream errorLog;
+        errorLog.open("errorLog.csv", std::ofstream::out | std::ofstream::trunc);
+        errorLog.close();
+
         //std::cout << "\n";
         //std::cout << "DataARR : " << dataArr[0] / 2 << "\n";
         /*
@@ -382,6 +386,7 @@ extern "C" {
         prepareNetwork(data, weights);
 
         double errorRate = 0;
+        errorLog.open ("errorLog.csv");
         for (int i = 0; i < iterationsMax; i++) {
             errorRate = 0;
             std::random_device rd;
@@ -420,9 +425,12 @@ extern "C" {
                     errorRate += data->outputs_h[l]->error;
             }
 			errorRate /= dataArr[0] / dataS[0];
+            errorLog << errorRate <<  ";";
             iterations++;
             std::cout << "Itérations : " << iterations << " - Taux d'erreur : " << errorRate << " - Taux d'apprentissage : " << alpha << "\n";
         }
+        errorLog << "0";
+        errorLog.close();
 
         // Generation du tableau qui retournera chaque poids
         return prepareDataToReturn(data, iterations, errorRate);

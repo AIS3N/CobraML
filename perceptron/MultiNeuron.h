@@ -1,11 +1,12 @@
 #ifndef __MULTINEURON_H_INCLUDED__
 #define __MULTINEURON_H_INCLUDED__
 
-#include <iostream>
 #include <vector>
 #include <cmath>
 #include <random>
 #include <algorithm>
+#include <iostream>
+#include <fstream>
 
 extern "C" {
     typedef struct {
