@@ -15,7 +15,7 @@ def trainMLP(inputs ,layers, neurons, iterations, taux_app):
     outputs = 5 #Actuellement 5 classes
     Data = []
     DataResp = []
-    with open('./web/data/players2017.csv') as datasetContent:
+    with open('./web/data/train.csv') as datasetContent:
         csv_result = csv.reader(datasetContent, delimiter=';')
         line = 0
         for rows in csv_result:
@@ -61,6 +61,36 @@ def trainMLP(inputs ,layers, neurons, iterations, taux_app):
     myDll.ClassificationMC.restype = POINTER(c_double)
     WeightRes = myDll.ClassificationMC(DataCtypes(*Data), DataRespCtypes(*DataResp), DataStatsCtypes(*DataStats), ModelCaracCtypes(*ModelCarac), iterations, taux_app, RandWeightCtypes(*RandWeight))
     list_w = [WeightRes[i] for i in range(len(RandWeight))]
+
+    PlayerData = []
+    divergence = 0
+    with open('./web/data/test.csv') as datasetContent:
+
+        csv_result = csv.reader(datasetContent, delimiter=';')
+        line = 0
+        for rows in csv_result:
+            PlayerData.append(int(rows[6]))
+            PlayerData.append(int(rows[52]) / int(rows[6]))
+            PlayerData.append(int(rows[47]) / int(rows[6]))
+            PlayerData.append(int(rows[46]) / int(rows[6]))
+            PlayerData.append(int(rows[48]) / int(rows[6]))
+            PlayerData.append(int(rows[49]) / int(rows[6]))
+            PlayerData.append(int(rows[50]) / int(rows[6]))
+            if rows[33] == "":
+                PlayerData.append(0)
+            else:
+                PlayerData.append(float(rows[33]))
+            note = int(int(rows[53]) / 4)
+            PlayerDataCType = (c_double * len(PlayerData))(*PlayerData)
+            predict_res = predictMLP(list_w, PlayerDataCType, ModelCarac)
+            class_predict = predict_res.index(max(predict_res)) + 1
+            print("TEST")
+            print(class_predict)
+            print(note)
+            if class_predict != note:
+                divergence += 1
+            print(divergence)
+            print("ENDTEST")
     return list_w
 
 
