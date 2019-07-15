@@ -15,7 +15,7 @@ class ModelX(models.Model):
     #weights = ArrayField(models.IntegerField(), null=True)
 
     def __str__ (self):
-        return '<Model %s / Accuracy : %d %% / Divergence : %d>' % (self.name, self.accuracy, self.divergence)
+        return '<Model %s / Accuracy : %f %% / Divergence : %d>' % (self.name, self.accuracy, self.divergence)
 
 class ModelXReg(models.Model):
     name = models.CharField(max_length=100)
