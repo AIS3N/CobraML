@@ -107,7 +107,7 @@ def ncaa_regression(request):
 def dataset(request):
     template = loader.get_template('web/dataset.html')
     models = ModelX.objects.all()
-    weights = Weight.objects.all()
+    #weights = Weight.objects.all()
     if request.method == 'POST':
         # create a form instance and populate it with data from the request:
         form = ModelXForm(request.POST)
@@ -147,14 +147,14 @@ def dataset(request):
     context = {
         'form': form,
         'models' : models,
-        'weights' : weights
+        # 'weights' : weights
     }
     return HttpResponse(template.render(context, request))
 
 def model_regression(request):
     template = loader.get_template('web/model_regression.html')
     models = ModelXReg.objects.all()
-    weights = WeightReg.objects.all()
+    #weights = WeightReg.objects.all()
     if request.method == 'POST':
         # create a form instance and populate it with data from the request:
         form = ModelXRegForm(request.POST)
@@ -194,7 +194,7 @@ def model_regression(request):
     context = {
         'form': form,
         'models' : models,
-        'weights' : weights
+        # 'weights' : weights
     }
     return HttpResponse(template.render(context, request))
 
