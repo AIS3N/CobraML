@@ -10,7 +10,7 @@
   </div>
 {% endif %}
 <h4>Add Model</h4>
-  <form action="{% url "dataset" %}" method="post" class="form">
+  <form action="{% url "model_classification" %}" method="post" class="form">
     <div class="form-group">
       {% csrf_token %}
       {% bootstrap_form form %}

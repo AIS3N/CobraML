@@ -145,8 +145,8 @@ def ncaa_regression(request):
     }
     return HttpResponse(template.render(context, request))
 
-def dataset(request):
-    template = loader.get_template('web/dataset.html')
+def model_classification(request):
+    template = loader.get_template('web/model_classification.html')
     models = ModelX.objects.all()
     #weights = Weight.objects.all()
     if request.method == 'POST':
@@ -164,7 +164,6 @@ def dataset(request):
             img = "./web/templates/images/"+name+".png"
             #dataset = form.cleaned_data['dataset']
             #print(dataset)
-            print("call dataset")
             w, divergence = trainMLP(inputs, layers, neurons, iterations, taux_app)
             accuracy = MLPAccuracy(name)
             print(w)
@@ -211,7 +210,6 @@ def model_regression(request):
             img = "./static/models/"+name+".png"
             #dataset = form.cleaned_data['dataset']
             #print(dataset)
-            print("call dataset")
             w = trainRegressionMLP(inputs, layers, neurons, iterations, taux_app)
             accuracy = MLPAccuracy(name)
             print(w)
@@ -241,7 +239,7 @@ def model_regression(request):
 
 def delete_model(request, id):
     ModelX.objects.get(pk=id).delete()
-    return redirect('dataset')
+    return redirect('model_classification')
 
 def delete_model_reg(request, id):
     ModelXReg.objects.get(pk=id).delete()
