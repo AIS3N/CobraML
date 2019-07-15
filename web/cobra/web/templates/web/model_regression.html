@@ -29,7 +29,8 @@
           <th scope="col">Layers</th>
           <th scope="col">Neurons</th>
           <th scope="col">Dataset</th>
-          <th scope="col">Image</th>
+          <th scope="col">Learning Rate</th>
+          <!-- <th scope="col">Image</th> -->
           <!-- <th scope="col">Weights</th> -->
         </tr>
       </thead>
@@ -41,7 +42,8 @@
           <td>{{ m.layers }}</td>
           <td>{{ m.neurons }}</td>
           <td>Nba players 2017</td>
-          <td><img src="{% static m.img %}" ></td>
+          <td>{{ m.taux_app }}</td>
+          <!-- <td><img src="{% static m.img %}" ></td> -->
           <!-- <td>
             <div style="height: 50px; overflow: auto;">
               <ul>

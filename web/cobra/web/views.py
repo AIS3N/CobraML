@@ -161,7 +161,7 @@ def model_classification(request):
             neurons = form.cleaned_data['neurons']
             iterations = form.cleaned_data['iterations']
             taux_app = form.cleaned_data['taux_app']
-            img = "./web/templates/images/"+name+".png"
+            img = "/models/"+name+".png"
             #dataset = form.cleaned_data['dataset']
             #print(dataset)
             w, divergence = trainMLP(inputs, layers, neurons, iterations, taux_app)
@@ -207,7 +207,7 @@ def model_regression(request):
             neurons = form.cleaned_data['neurons']
             iterations = form.cleaned_data['iterations']
             taux_app = form.cleaned_data['taux_app']
-            img = "./static/models/"+name+".png"
+            img = "/models/"+name+".png"
             #dataset = form.cleaned_data['dataset']
             #print(dataset)
             w = trainRegressionMLP(inputs, layers, neurons, iterations, taux_app)

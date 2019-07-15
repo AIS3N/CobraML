@@ -30,6 +30,7 @@
           <th scope="col">Inputs</th>
           <th scope="col">Layers</th>
           <th scope="col">Neurons</th>
+          <th scope="col">Learning rate</th>
           <th scope="col">Image</th>
           <!-- <th scope="col">Weights</th> -->
         </tr>
@@ -43,7 +44,8 @@
           <td>{{ m.inputs }}</td>
           <td>{{ m.layers }}</td>
           <td>{{ m.neurons }}</td>
-          <td><img src="{% static m.img %}" ></td>
+          <td>{{ m.taux_app }}</td>
+          <td><img src="{% static m.img %}" width=150></td>
           <!-- <td>
             <div style="height: 50px; overflow: auto;">
               <ul>

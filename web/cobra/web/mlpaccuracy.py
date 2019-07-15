@@ -16,5 +16,5 @@ def MLPAccuracy(model_name):
 
         plt.scatter(y, res, color="blue")
 
-        plt.savefig("./web/templates/images/"+model_name+".png")
+        plt.savefig("./static/models/"+model_name+".png")
         return res[-2]
