@@ -89,7 +89,8 @@ def ncaa_regression(request):
             W = WeightReg.objects.filter(model=Model)
             w_list = [item.value for item in W]
             PlayerData = [fg, reb, ast, stl, blk, tov, pts]
-            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
+            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 7]
+            print(ModelCarac)
             #print(PlayerData)
             res = predictRegressionMLP(w_list, PlayerData, ModelCarac)
             print(res)

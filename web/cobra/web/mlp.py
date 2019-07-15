@@ -144,7 +144,7 @@ def predictRegressionMLP(w_list, PlayerData, ModelCarac):
        TestData = (c_double * len(TestData))(*TestData)
        PlayerData = (c_double * len(PlayerData))(*PlayerData)
        W = (c_double * len(w_list))(*w_list)
-       res = myDll.runExempleMC(W, TestData, ModelCaracCtypes(*ModelCarac))  # Resultat pour chaque classe
+       res = myDll.runExempleMC(W, PlayerData, ModelCaracCtypes(*ModelCarac))  # Resultat pour chaque classe
        # k = 0
        # for i in res:
        #     if k > 6:
