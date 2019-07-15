@@ -12,9 +12,9 @@ def MLPAccuracy(model_name):
         res = [i for i in res[0]]
         y = np.arange(0, len(res))
         #print(y)
-        print(res[-1])
+        print(res[-2])
 
         plt.scatter(y, res, color="blue")
 
         plt.savefig("./web/templates/images/"+model_name+".png")
-        return res[-1]
+        return res[-2]

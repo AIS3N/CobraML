@@ -10,11 +10,12 @@ class ModelX(models.Model):
     taux_app = models.FloatField(default=0.001)
     img = models.CharField(max_length=1000, default="none.png")
     accuracy = models.FloatField(default=0)
+    divergence = models.FloatField(default=0)
     #dataset = models.FileField()
     #weights = ArrayField(models.IntegerField(), null=True)
 
     def __str__ (self):
-        return '<Model %s / Accuracy : %d %%>' % (self.name, self.accuracy)
+        return '<Model %s / Accuracy : %d %% / Divergence : %d>' % (self.name, self.accuracy, self.divergence)
 
 class ModelXReg(models.Model):
     name = models.CharField(max_length=100)

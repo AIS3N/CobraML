@@ -91,7 +91,7 @@ def trainMLP(inputs ,layers, neurons, iterations, taux_app):
                 divergence += 1
             print(divergence)
             print("ENDTEST")
-    return list_w
+    return (list_w, divergence)
 
 
 def predictMLP(w_list, PlayerData, ModelCarac):

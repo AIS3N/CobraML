@@ -120,10 +120,10 @@ def dataset(request):
             #dataset = form.cleaned_data['dataset']
             #print(dataset)
             print("call dataset")
-            w = trainMLP(inputs, layers, neurons, iterations, taux_app)
+            w, divergence = trainMLP(inputs, layers, neurons, iterations, taux_app)
             accuracy = MLPAccuracy(name)
             print(w)
-            m = ModelX(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, img=img, accuracy=accuracy)
+            m = ModelX(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, img=img, accuracy=accuracy, divergence=divergence)
             m.save()
             for item in w:
                 w = Weight(value=item, model=m)

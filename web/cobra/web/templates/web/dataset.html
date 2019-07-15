@@ -25,10 +25,11 @@
       <thead>
         <tr>
           <th scope="col">Name</th>
+          <th scope="col">Accuracy</th>
+          <th scope="col">Divergence</th>
           <th scope="col">Inputs</th>
           <th scope="col">Layers</th>
           <th scope="col">Neurons</th>
-          <th scope="col">Dataset</th>
           <th scope="col">Image</th>
           <th scope="col">Weights</th>
         </tr>
@@ -36,11 +37,12 @@
       <tbody>
         {% for m in models %}
         <tr>
-          <th>{{ m.name }}</th>
-          <th>{{ m.inputs }}</th>
+          <td>{{ m.name }}</td>
+          <th>{{ m.accuracy }}</th>
+          <th>{{ m.divergence }}</th>
+          <td>{{ m.inputs }}</td>
           <td>{{ m.layers }}</td>
           <td>{{ m.neurons }}</td>
-          <td>Nba players 2017</td>
           <td><img src="{% static m.img %}" ></td>
           <td>
             <div style="height: 50px; overflow: auto;">
