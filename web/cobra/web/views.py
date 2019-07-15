@@ -3,11 +3,97 @@ from django.template import loader
 from .forms import *
 from .models import *
 import numpy as np
-from .mlp import trainMLP, predictMLP
+from .mlp import trainMLP, predictMLP, trainRegressionMLP, predictRegressionMLP
+from .mlpaccuracy import MLPAccuracy
+from django.shortcuts import redirect
 
 def index(request):
     template = loader.get_template('web/index.html')
     form = PlayerStatsForm()
+    if request.method == 'POST':
+        form = PlayerStatsForm(request.POST)
+        print("post")
+        if form.is_valid():
+            print("form valid")
+            Model = form.cleaned_data["model"]
+            g = form.cleaned_data["game"]
+            pts = form.cleaned_data["pts"]
+            ast = form.cleaned_data["ast"]
+            reb = form.cleaned_data["reb"]
+            stl = form.cleaned_data["stl"]
+            blk = form.cleaned_data["blk"]
+            tov = form.cleaned_data["tov"]
+            fg = form.cleaned_data["fgp"]
+
+            W = Weight.objects.filter(model=Model)
+            w_list = [item.value for item in W]
+            PlayerData = [fg, reb, ast, stl, blk, tov, pts]
+            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
+            #print(PlayerData)
+            res = predictMLP(w_list, PlayerData, ModelCarac)
+            print(res)
+
+    context = {
+        'form': form
+    }
+    return HttpResponse(template.render(context, request))
+
+def nba_classification(request):
+    template = loader.get_template('web/nba_classification.html')
+    form = PlayerStatsForm()
+    if request.method == 'POST':
+        form = PlayerStatsForm(request.POST)
+        print("post")
+        if form.is_valid():
+            print("form valid")
+            Model = form.cleaned_data["model"]
+            g = form.cleaned_data["game"]
+            pts = form.cleaned_data["pts"]
+            ast = form.cleaned_data["ast"]
+            reb = form.cleaned_data["reb"]
+            stl = form.cleaned_data["stl"]
+            blk = form.cleaned_data["blk"]
+            tov = form.cleaned_data["tov"]
+            fg = form.cleaned_data["fgp"]
+
+            W = Weight.objects.filter(model=Model)
+            w_list = [item.value for item in W]
+            PlayerData = [g, fg, reb, ast, stl, blk, tov, pts]
+            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
+            #print(PlayerData)
+            res = predictMLP(w_list, PlayerData, ModelCarac)
+            print(res)
+
+    context = {
+        'form': form
+    }
+    return HttpResponse(template.render(context, request))
+
+def ncaa_regression(request):
+    template = loader.get_template('web/ncaa_regression.html')
+    form = PlayerStatsRegForm()
+    if request.method == 'POST':
+        form = PlayerStatsRegForm(request.POST)
+        print("post")
+        if form.is_valid():
+            print("form valid")
+            Model = form.cleaned_data["model"]
+            pts = form.cleaned_data["pts"]
+            ast = form.cleaned_data["ast"]
+            reb = form.cleaned_data["reb"]
+            stl = form.cleaned_data["stl"]
+            blk = form.cleaned_data["blk"]
+            tov = form.cleaned_data["tov"]
+            fg = form.cleaned_data["fgp"]
+
+            W = WeightReg.objects.filter(model=Model)
+            w_list = [item.value for item in W]
+            PlayerData = [fg, reb, ast, stl, blk, tov, pts]
+            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
+            #print(PlayerData)
+            res = predictRegressionMLP(w_list, PlayerData, ModelCarac)
+            print(res)
+
     context = {
         'form': form
     }
@@ -23,16 +109,20 @@ def dataset(request):
         # check whether it's valid:
         if form.is_valid():
             print("Saving model")
+            inputs = form.cleaned_data['inputs']
             name = form.cleaned_data['name']
             layers = form.cleaned_data['layers']
             neurons = form.cleaned_data['neurons']
-            dataset = form.cleaned_data['dataset']
+            iterations = form.cleaned_data['iterations']
+            taux_app = form.cleaned_data['taux_app']
+            img = "./web/templates/images/"+name+".png"
+            #dataset = form.cleaned_data['dataset']
             #print(dataset)
-            test = trainMLP()
-            print(test)
-            w = [1, 3, 4, 4]
-            #print(w)
-            m = ModelX(name=name, layers=layers, neurons=neurons, dataset=dataset)
+            print("call dataset")
+            w = trainMLP(inputs, layers, neurons, iterations, taux_app)
+            accuracy = MLPAccuracy(name)
+            print(w)
+            m = ModelX(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, img=img, accuracy=accuracy)
             m.save()
             for item in w:
                 w = Weight(value=item, model=m)
@@ -55,6 +145,57 @@ def dataset(request):
         'weights' : weights
     }
     return HttpResponse(template.render(context, request))
+
+def model_regression(request):
+    template = loader.get_template('web/model_regression.html')
+    models = ModelXReg.objects.all()
+    weights = WeightReg.objects.all()
+    if request.method == 'POST':
+        # create a form instance and populate it with data from the request:
+        form = ModelXRegForm(request.POST)
+        # check whether it's valid:
+        if form.is_valid():
+            print("Saving model")
+            inputs = form.cleaned_data['inputs']
+            name = form.cleaned_data['name']
+            layers = form.cleaned_data['layers']
+            neurons = form.cleaned_data['neurons']
+            iterations = form.cleaned_data['iterations']
+            taux_app = form.cleaned_data['taux_app']
+            img = "./static/models/"+name+".png"
+            #dataset = form.cleaned_data['dataset']
+            #print(dataset)
+            print("call dataset")
+            w = trainRegressionMLP(inputs, layers, neurons, iterations, taux_app)
+            accuracy = MLPAccuracy(name)
+            print(w)
+            m = ModelXReg(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, img=img, accuracy=accuracy)
+            m.save()
+            for item in w:
+                w = WeightReg(value=item, model=m)
+                w.save()
+
+            context = {
+                'success': True,
+                'form' : ModelXRegForm(),
+                'models' : models,
+                'weights' : weights
+            }
+            return HttpResponse(template.render(context, request))
+
+    # if a GET (or any other method) we'll create a blank form
+    else:
+        form = ModelXRegForm()
+    context = {
+        'form': form,
+        'models' : models,
+        'weights' : weights
+    }
+    return HttpResponse(template.render(context, request))
+
+def delete_model(request, id):
+    ModelX.objects.get(pk=id).delete()
+    return redirect('dataset')
 
 def upload_csv(request):
 	data = {}

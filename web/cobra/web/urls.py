@@ -4,6 +4,10 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('nba_classification', views.nba_classification, name='nba_classification'),
+    path('ncaa_regression', views.ncaa_regression, name='ncaa_regression'),
     path('dataset', views.dataset, name='dataset'),
+    path('model_regression', views.model_regression, name='model_regression'),
+    path('delete_model/<int:id>', views.delete_model, name='delete_model'),
     path('upload/csv/', views.upload_csv, name='upload_csv'),
 ]
