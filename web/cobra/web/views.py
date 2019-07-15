@@ -243,6 +243,10 @@ def delete_model(request, id):
     ModelX.objects.get(pk=id).delete()
     return redirect('dataset')
 
+def delete_model_reg(request, id):
+    ModelXReg.objects.get(pk=id).delete()
+    return redirect('model_regression')
+
 def upload_csv(request):
 	data = {}
 	if "GET" == request.method:

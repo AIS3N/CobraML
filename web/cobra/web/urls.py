@@ -9,5 +9,6 @@ urlpatterns = [
     path('dataset', views.dataset, name='dataset'),
     path('model_regression', views.model_regression, name='model_regression'),
     path('delete_model/<int:id>', views.delete_model, name='delete_model'),
+    path('delete_model_reg/<int:id>', views.delete_model_reg, name='delete_model_reg'),
     path('upload/csv/', views.upload_csv, name='upload_csv'),
 ]
