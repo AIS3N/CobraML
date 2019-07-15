@@ -2,7 +2,45 @@
 {% load bootstrap4 %}
 
 {% block content %}
-
+{% if Player %}
+  <div class="alert alert-success" role="alert">
+    <div>
+      <h4>NCAA player prediction in NBA</h4>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Class</th>
+            <th scope="col">Model Classification</th>
+            <th scope="col">Model Regression</th>
+            <th scope="col">Points</th>
+            <th scope="col">Assists</th>
+            <th scope="col">Rebounds</th>
+            <th scope="col">Steals</th>
+            <th scope="col">Blocks</th>
+            <th scope="col">Turnovers</th>
+            <th scope="col">Field Goal Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td> {{ Player.name }} </td>
+            <td> {{ Player.class }} </td>
+            <td> {{ Player.model_class }}</td>
+            <td> {{ Player.model_reg }}</td>
+            <td> {{ Player.pts|floatformat:2 }} </td>
+            <td> {{ Player.ast|floatformat:2 }} </td>
+            <td> {{ Player.reb|floatformat:2 }} </td>
+            <td> {{ Player.stl|floatformat:2 }} </td>
+            <td> {{ Player.blk|floatformat:2 }} </td>
+            <td> {{ Player.tov|floatformat:2 }} </td>
+            <td> {{ Player.fg|floatformat:2 }} %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
 <form action="{% url 'index' %}" method="post" class="form">
     <div class="form-group">
     {% csrf_token %}

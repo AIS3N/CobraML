@@ -9,14 +9,16 @@ from django.shortcuts import redirect
 
 def index(request):
     template = loader.get_template('web/index.html')
-    form = PlayerStatsForm()
+    form = PlayerPotentialForm()
+    Player = {}
     if request.method == 'POST':
-        form = PlayerStatsForm(request.POST)
+        form = PlayerPotentialForm(request.POST)
         print("post")
         if form.is_valid():
             print("form valid")
-            Model = form.cleaned_data["model"]
-            g = form.cleaned_data["game"]
+            model_classification = form.cleaned_data["model_classification"]
+            model_regression = form.cleaned_data["model_regression"]
+            name = form.cleaned_data["name"]
             pts = form.cleaned_data["pts"]
             ast = form.cleaned_data["ast"]
             reb = form.cleaned_data["reb"]
@@ -25,28 +27,50 @@ def index(request):
             tov = form.cleaned_data["tov"]
             fg = form.cleaned_data["fgp"]
 
-            W = Weight.objects.filter(model=Model)
-            w_list = [item.value for item in W]
+            W_reg = WeightReg.objects.filter(model=model_regression)
+            W_class = Weight.objects.filter(model=model_classification)
+            ModelCarac_reg = [model_regression.inputs, model_regression.neurons, model_regression.layers, 7]
+            ModelCarac_class = [model_classification.inputs, model_classification.neurons, model_classification.layers, 5]
+
+            w_list_reg = [item.value for item in W_reg]
+            w_list_class = [item.value for item in W_class]
             PlayerData = [fg, reb, ast, stl, blk, tov, pts]
-            ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
-            #print(PlayerData)
-            res = predictMLP(w_list, PlayerData, ModelCarac)
+            res = predictRegressionMLP(w_list_reg, PlayerData, ModelCarac_reg)
+            PlayerDataPredicted = [50, res[0], res[1], res[2], res[3], res[4], res[5], res[6]]
+            res_classification = predictMLP(w_list_class, PlayerDataPredicted, ModelCarac_class)
+            class_predicted = res_classification.index(max(res_classification)) + 1
+            Player = {
+                "name" : name,
+                "class" : class_predicted,
+                "pts" : res[6],
+                "ast" : res[2],
+                "reb" : res[1],
+                "stl" : res[3],
+                "blk" : res[4],
+                "tov" : res[5],
+                "fg"  : res[0],
+                "model_class" : model_classification,
+                "model_reg" : model_regression
+            }
             print(res)
 
     context = {
-        'form': form
+        'form': form,
+        "Player" : Player
     }
     return HttpResponse(template.render(context, request))
 
 def nba_classification(request):
     template = loader.get_template('web/nba_classification.html')
     form = PlayerStatsForm()
+    Player = {}
     if request.method == 'POST':
         form = PlayerStatsForm(request.POST)
         print("post")
         if form.is_valid():
             print("form valid")
             Model = form.cleaned_data["model"]
+            name = form.cleaned_data["name"]
             g = form.cleaned_data["game"]
             pts = form.cleaned_data["pts"]
             ast = form.cleaned_data["ast"]
@@ -62,17 +86,24 @@ def nba_classification(request):
             ModelCarac = [Model.inputs, Model.neurons, Model.layers, 5]
             #print(PlayerData)
             res = predictMLP(w_list, PlayerData, ModelCarac)
+            class_predicted = res.index(max(res)) + 1
             print(res)
+            Player = {
+                "name" : name,
+                "class" : class_predicted,
+                "model" : Model
+            }
 
     context = {
-        'form': form
+        'form'   : form,
+        "Player" : Player
     }
     return HttpResponse(template.render(context, request))
 
 def ncaa_regression(request):
     template = loader.get_template('web/ncaa_regression.html')
     form = PlayerStatsRegForm()
-    res = []
+    Player = {}
     if request.method == 'POST':
         form = PlayerStatsRegForm(request.POST)
         print("post")
@@ -94,13 +125,23 @@ def ncaa_regression(request):
             ModelCarac = [Model.inputs, Model.neurons, Model.layers, 7]
             print(ModelCarac)
             #print(PlayerData)
-            res.append(name)
-            res.append(predictRegressionMLP(w_list, PlayerData, ModelCarac))
+            res = predictRegressionMLP(w_list, PlayerData, ModelCarac)
+            Player = {
+                "name" : name,
+                "pts" : res[6],
+                "ast" : res[2],
+                "reb" : res[1],
+                "stl" : res[3],
+                "blk" : res[4],
+                "tov" : res[5],
+                "fg"  : res[0],
+                "model" : Model
+            }
             print(res)
 
     context = {
         'form': form,
-        'res' : res
+        'Player' : Player
     }
     return HttpResponse(template.render(context, request))
 

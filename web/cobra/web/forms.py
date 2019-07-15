@@ -25,6 +25,18 @@ class PlayerStatsRegForm(forms.Form):
     tov = forms.FloatField()
     fgp = forms.FloatField()
 
+class PlayerPotentialForm(forms.Form):
+    model_classification = forms.ModelChoiceField(queryset=ModelX.objects.all())
+    model_regression = forms.ModelChoiceField(queryset=ModelXReg.objects.all())
+    name = forms.CharField(label='Players\'s name', max_length=100)
+    pts = forms.FloatField()
+    ast = forms.FloatField()
+    reb = forms.FloatField()
+    stl = forms.FloatField()
+    blk = forms.FloatField()
+    tov = forms.FloatField()
+    fgp = forms.FloatField()
+
 class ModelXForm(forms.Form):
     name = forms.CharField(max_length=100)
     inputs = forms.IntegerField(required=True, min_value=8)

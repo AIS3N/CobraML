@@ -30,7 +30,7 @@ class ModelXReg(models.Model):
     #weights = ArrayField(models.IntegerField(), null=True)
 
     def __str__ (self):
-        return '<Model %s / Accuracy : %d %%>' % (self.name, self.accuracy)
+        return '<Model %s / Regression>' % (self.name)
 
 class Weight(models.Model):
     value = models.FloatField()
