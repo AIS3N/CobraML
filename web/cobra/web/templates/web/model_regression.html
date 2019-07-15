@@ -30,7 +30,7 @@
           <th scope="col">Neurons</th>
           <th scope="col">Dataset</th>
           <th scope="col">Image</th>
-          <th scope="col">Weights</th>
+          <!-- <th scope="col">Weights</th> -->
         </tr>
       </thead>
       <tbody>
@@ -42,7 +42,7 @@
           <td>{{ m.neurons }}</td>
           <td>Nba players 2017</td>
           <td><img src="{% static m.img %}" ></td>
-          <td>
+          <!-- <td>
             <div style="height: 50px; overflow: auto;">
               <ul>
                 {% for w in weights %}
@@ -52,7 +52,7 @@
                 {% endfor %}
               </ul>
             </div>
-          </td>
+          </td> -->
           <td><a href="{% url 'delete_model' m.id  %}"><button class="close" aria-label="Close"><span aria-hidden="true">&times;</span></button></a></td>
         </tr>
       {% endfor %}

@@ -2,7 +2,34 @@
 {% load bootstrap4 %}
 
 {% block content %}
-
+{% if res %}
+  <div class="alert alert-success" role="alert">
+    <div>
+      <h4>Player's stats in NBA</h4>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Points</th>
+            <th scope="col">Assists</th>
+            <th scope="col">Rebounds</th>
+            <th scope="col">Steals</th>
+            <th scope="col">Blocks</th>
+            <th scope="col">Turnovers</th>
+            <th scope="col">Field Goal Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for data in res %}
+          <tr>
+            
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
 <form action="{% url 'ncaa_regression' %}" method="post" class="form">
     <div class="form-group">
     {% csrf_token %}

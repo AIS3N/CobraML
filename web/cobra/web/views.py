@@ -72,12 +72,14 @@ def nba_classification(request):
 def ncaa_regression(request):
     template = loader.get_template('web/ncaa_regression.html')
     form = PlayerStatsRegForm()
+    res = []
     if request.method == 'POST':
         form = PlayerStatsRegForm(request.POST)
         print("post")
         if form.is_valid():
             print("form valid")
             Model = form.cleaned_data["model"]
+            name = form.cleaned_data["name"]
             pts = form.cleaned_data["pts"]
             ast = form.cleaned_data["ast"]
             reb = form.cleaned_data["reb"]
@@ -92,11 +94,13 @@ def ncaa_regression(request):
             ModelCarac = [Model.inputs, Model.neurons, Model.layers, 7]
             print(ModelCarac)
             #print(PlayerData)
-            res = predictRegressionMLP(w_list, PlayerData, ModelCarac)
+            res.append(name)
+            res.append(predictRegressionMLP(w_list, PlayerData, ModelCarac))
             print(res)
 
     context = {
-        'form': form
+        'form': form,
+        'res' : res
     }
     return HttpResponse(template.render(context, request))
 
@@ -133,7 +137,7 @@ def dataset(request):
                 'success': True,
                 'form' : ModelXForm(),
                 'models' : models,
-                'weights' : weights
+                # 'weights' : weights
             }
             return HttpResponse(template.render(context, request))
 
@@ -180,7 +184,7 @@ def model_regression(request):
                 'success': True,
                 'form' : ModelXRegForm(),
                 'models' : models,
-                'weights' : weights
+                # 'weights' : weights
             }
             return HttpResponse(template.render(context, request))
 
