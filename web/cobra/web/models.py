@@ -24,7 +24,6 @@ class ModelXReg(models.Model):
     neurons = models.IntegerField(default=2)
     iterations = models.IntegerField(default=1000)
     taux_app = models.FloatField(default=0.001)
-    img = models.CharField(max_length=1000, default="none.png")
     accuracy = models.FloatField(default=0)
     #dataset = models.FileField()
     #weights = ArrayField(models.IntegerField(), null=True)

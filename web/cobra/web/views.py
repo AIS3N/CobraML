@@ -213,7 +213,7 @@ def model_regression(request):
             w = trainRegressionMLP(inputs, layers, neurons, iterations, taux_app)
             accuracy = MLPAccuracy(name)
             print(w)
-            m = ModelXReg(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, img=img, accuracy=accuracy)
+            m = ModelXReg(name=name, inputs=inputs, layers=layers, neurons=neurons, iterations=iterations, taux_app=taux_app, accuracy=accuracy)
             m.save()
             for item in w:
                 w = WeightReg(value=item, model=m)
