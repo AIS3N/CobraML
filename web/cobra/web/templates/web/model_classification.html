@@ -1,0 +1,67 @@
+{% extends 'web/base.html' %}
+{% load bootstrap4 %}
+{% load static %}
+
+{% block content %}
+
+{% if success %}
+  <div class="alert alert-success" role="alert">
+      Model saved
+  </div>
+{% endif %}
+<h4>Add Model</h4>
+  <form action="{% url "model_classification" %}" method="post" class="form">
+    <div class="form-group">
+      {% csrf_token %}
+      {% bootstrap_form form %}
+      {% buttons %}
+          <button type="submit" class="btn btn-primary">Submit</button>
+      {% endbuttons %}
+      </div>
+  </form>
+  <div>
+    <h4>Saved Models</h4>
+        <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Accuracy</th>
+          <th scope="col">Divergence</th>
+          <th scope="col">Inputs</th>
+          <th scope="col">Layers</th>
+          <th scope="col">Neurons</th>
+          <th scope="col">Learning rate</th>
+          <th scope="col">Image</th>
+          <!-- <th scope="col">Weights</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in models %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <th>{{ m.accuracy }}</th>
+          <th>{{ m.divergence }}</th>
+          <td>{{ m.inputs }}</td>
+          <td>{{ m.layers }}</td>
+          <td>{{ m.neurons }}</td>
+          <td>{{ m.taux_app }}</td>
+          <td><img src="{% static m.img %}" width=150></td>
+          <!-- <td>
+            <div style="height: 50px; overflow: auto;">
+              <ul>
+                {% for w in weights %}
+                  {% if w.model == m %}
+                    <li>{{ w.value }}</li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          </td> -->
+          <td><a href="{% url 'delete_model' m.id  %}"><button class="close" aria-label="Close"><span aria-hidden="true">&times;</span></button></a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% endblock %}

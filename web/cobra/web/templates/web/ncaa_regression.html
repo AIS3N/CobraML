@@ -1,0 +1,50 @@
+{% extends 'web/base.html' %}
+{% load bootstrap4 %}
+
+{% block content %}
+{% if Player %}
+  <div class="alert alert-success" role="alert">
+    <div>
+      <h4>Player's stats in NBA</h4>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Points</th>
+            <th scope="col">Assists</th>
+            <th scope="col">Rebounds</th>
+            <th scope="col">Steals</th>
+            <th scope="col">Blocks</th>
+            <th scope="col">Turnovers</th>
+            <th scope="col">Field Goal Percentage</th>
+            <th scope="col">Model used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td> {{ Player.name }} </td>
+            <td> {{ Player.pts|floatformat:2 }} </td>
+            <td> {{ Player.ast|floatformat:2 }} </td>
+            <td> {{ Player.reb|floatformat:2 }} </td>
+            <td> {{ Player.stl|floatformat:2 }} </td>
+            <td> {{ Player.blk|floatformat:2 }} </td>
+            <td> {{ Player.tov|floatformat:2 }} </td>
+            <td> {{ Player.fg|floatformat:2 }} %</td>
+            <td> {{ Player.model }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+<form action="{% url 'ncaa_regression' %}" method="post" class="form">
+    <div class="form-group">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% buttons %}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    {% endbuttons %}
+    </div>
+</form>
+
+{% endblock %}
