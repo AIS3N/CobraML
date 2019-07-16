@@ -5,4 +5,4 @@ Members :
 * demirel.sc = Demirel SMAJOVIC
 * gamakichi = Yassine JAMALEDDINE
 
-Appli 1er choix : Prédire les performances d'un joueur en ligue professiobnelle de basket selon ses stats en ligue universitaire.
+Appli 1er choix : Prédire les performances d'un joueur en ligue professionnelle de basket selon ses stats en ligue universitaire.

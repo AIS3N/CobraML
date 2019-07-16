@@ -1,6 +1,5 @@
 #define SUPEREXPORT __declspec(dllexport)
 #include "MultiNeuron.h"
-#include "main.h"
 
 extern "C" {
 
